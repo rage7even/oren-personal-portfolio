@@ -46,3 +46,13 @@ The in-app browser reached `/kk/#projects` by clicking from English Projects and
 Commands used: `npm.cmd run check` (build, JavaScript syntax, local HTTP and assertions), `node scripts/serve.mjs` (browser preview), `git fsck --full` (copied history), and `git diff --cached --check` (staged changes). The test-only no-script preview used the same local server with a `script-src 'none'` response header on a separate loopback port. No deployment was performed. DEV-01 remains open. The TSIS specifies InfinityFree and Oren intends to use Vercel Hobby. No exception request or approval is documented.
 
 Current check results are consolidated in [VERIFICATION.md](VERIFICATION.md). This document retains the historical traceability record.
+
+## Hosted traceability · 2026-12-05
+
+See [VERIFICATION.md](VERIFICATION.md) for actual hosted checks, evidence and limits. Local-only and planned tests above retain their original status.
+
+- AC-02, AC-04, AC-05, AC-13: hosted section navigation, keyboard switching and layout sampled at desktop and narrow widths (H-02–04). The rapid-transition observation remains open.
+- AC-03, AC-08, AC-17, AC-18 and AC-25: localized content, education, privacy, titles and Skills were seen on the hosted routes (H-01/H-07). Provider settings and full translation review remain open.
+- AC-07, AC-09, AC-24: profile and project destination observations in H-05/H-06. LinkedIn profile remains unverified; no email or signed-in demo workflow. Stockroom link verified locally only (L-H01).
+- AC-10, AC-19: the public site loaded over HTTPS and the sampled private route returned 404 (H-01/H-07). Exhaustive deployment artifact and hosted privacy audits are untested.
+- AC-11/12: AI-HOST-01 records this exchange. Teacher evidence and final dispositions remain pending. H-08 separates independently verified GitHub status from owner-reported production attribution.

@@ -1,0 +1,10 @@
+Oren's personal portfolio — public demo
+Public HTTPS URL: https://oren-personal-portfolio.vercel.app/
+Source repository: https://github.com/rage7even/oren-personal-portfolio
+Observed on: December 5, 2026 (Oren's local date)
+
+Release source: GitHub main was e1b099af689a2814680125b506086267c67f95f6 ("Record final local checks and assignment evidence"). GitHub reported a successful Vercel deployment status for that SHA. Oren reported Vercel Production Ready with that source; the production URL-to-SHA association was not independently verified because the deployment detail page required sign-in.
+
+Available on the public site: English, Kazakh and Russian; Smart Campus demo link; public contact links. Stockroom reached its sign-in/demo landing page and was added locally only; the public release does not yet list its link. No signed-in workflow was tested. LinkedIn returned an access challenge in the test browser. The email link was checked as markup; no message was sent. Without JavaScript, language links open the selected locale at the top of the page.
+
+Hosting deviation DEV-01: Vercel was used. The written assignment specifies InfinityFree. No exception request, teacher approval, or supervision checkpoint is documented.

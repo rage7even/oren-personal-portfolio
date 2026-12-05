@@ -9,7 +9,7 @@ export const contacts = {
 };
 export const projects = [
   { id: 'smart-campus', stack: ['React', 'TypeScript', 'Vite', 'Vitest'], demo: 'https://smart-campus-room-av-6i35.bolt.host' },
-  { id: 'stockroom', stack: ['Angular', 'Django', 'Python', 'SQLite'], demoCandidate: 'https://stockroom-3494.onrender.com/' },
+  { id: 'stockroom', stack: ['Angular', 'Django', 'Python', 'SQLite'], demo: 'https://stockroom-3494.onrender.com/' },
   { id: 'devops-cicd', stack: ['Docker', 'GitLab CI/CD', 'PostgreSQL', 'Linux'] },
   { id: 'sql-migrations', stack: ['PostgreSQL', 'SQL', 'Flyway', 'PgBouncer', 'Docker'] },
   { id: 'bank-marketing', stack: ['Python'] },
