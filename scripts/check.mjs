@@ -1,6 +1,10 @@
 import assert from 'node:assert/strict';
 import { once } from 'node:events';
-import { readFile } from 'node:fs/promises';
+import { mkdtemp, readFile, rmdir, unlink, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { renderPage } from '../src/render.mjs';
+import { checkOutput } from './output.mjs';
 import { createPreview } from './serve.mjs';
 import { contacts, defaultLanguage, languages, projects, sections, skillGroups } from '../src/config.mjs';
 
@@ -23,6 +27,33 @@ assert.equal(new Set(copies.map(copy => copy.meta[0])).size, 3);
 assert.equal(new Set(copies.map(copy => copy.meta[1])).size, 3);
 console.log('PASS: Three matching translation inventories and distinct locale metadata.');
 
+const reverse = record => Object.fromEntries(Object.entries(record).reverse());
+for (const [index, locale] of localeCodes.entries()) {
+  const original = copies[index];
+  const reordered = structuredClone(original);
+  reordered.courses = reverse(reordered.courses);
+  reordered.status = reverse(reordered.status);
+  reordered.projects = reverse(reordered.projects);
+  reordered.ui.sections = reverse(reordered.ui.sections);
+  reordered.skills.groups = reverse(reordered.skills.groups);
+  assert.equal(renderPage(locale, reordered), renderPage(locale, original));
+  delete reordered.courses.networks;
+  assert.throws(() => renderPage(locale, reordered), /invalid keys in courses/);
+}
+console.log('PASS: Reordered locale keys preserve output; missing course key is rejected.');
+
+const fixture = await mkdtemp(join(tmpdir(), 'oren-output-check-'));
+const unrelated = join(fixture, 'unrelated.txt');
+try {
+  await writeFile(unrelated, 'preserve me');
+  await assert.rejects(checkOutput(fixture, ['index.html']), /Unexpected build output entry/);
+  assert.equal(await readFile(unrelated, 'utf8'), 'preserve me');
+} finally {
+  await unlink(unrelated);
+  await rmdir(fixture);
+}
+console.log('PASS: Unexpected output file blocks the build check and remains untouched.');
+
 const server = createPreview().listen(0, '127.0.0.1');
 await once(server, 'listening');
 const origin = 'http://127.0.0.1:' + server.address().port;
@@ -39,8 +70,8 @@ try {
     assert.equal((html.match(/class="project"/g) ?? []).length, projects.length);
     for (const anchor of [...sections, 'privacy', 'main']) assert.ok(html.includes('id="' + anchor + '"'), anchor);
     for (const target of localeCodes) assert.ok(html.includes('href="/' + target + '/" data-locale='));
-    assert.equal((html.match(/class="skill-group"/g) ?? []).length, skillGroups.length);
-    for (const skill of skillGroups.flat()) assert.ok(html.includes('<li>' + skill + '</li>'), skill);
+    assert.equal((html.match(/class="skill-group"/g) ?? []).length, Object.keys(skillGroups).length);
+    for (const skill of Object.values(skillGroups).flat()) assert.ok(html.includes('<li>' + skill + '</li>'), skill);
     for (const contact of Object.values(contacts)) assert.ok(html.includes('href="' + contact + '"'));
     for (const { demoCandidate } of projects) if (demoCandidate) assert.ok(!html.includes(demoCandidate));
     for (const { demo } of projects) if (demo) assert.ok(html.includes('href="' + demo + '"'));

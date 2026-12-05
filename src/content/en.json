@@ -8,15 +8,15 @@
     "menu": "Menu",
     "nav": "Main navigation",
     "languages": "Choose language",
-    "sections": [
-      "About",
-      "Education",
-      "Projects",
-      "Skills",
-      "Activities",
-      "Interests & Goals",
-      "Contact"
-    ],
+    "sections": {
+      "about": "About",
+      "education": "Education",
+      "projects": "Projects",
+      "skills": "Skills",
+      "activities": "Activities",
+      "interests": "Interests & Goals",
+      "contact": "Contact"
+    },
     "privacy": "Privacy",
     "individual": "Individual project",
     "demo": "View demo",
@@ -32,47 +32,48 @@
     "school": "Previous school",
     "email": "Email",
     "contactAction": "Get in touch",
-    "profile": "KBTU · Information Systems"
+    "profile": "KBTU · Information Systems",
+    "projectStatus": "Project completion statuses are pending confirmation."
   },
   "bio": "I’m a third-year bachelor’s student at Kazakhstan-British Technical University (KBTU), interested in backend development, infrastructure, and machine learning.",
   "education": [
     "Information Systems, School of Information Technology and Engineering, Kazakhstan-British Technical University (KBTU).",
     "Kalpe School, Kalpe village."
   ],
-  "courses": [
-    "Databases",
-    "Web Development",
-    "Introduction to Machine Learning",
-    "IT Infrastructure and Computer Networks",
-    "DevOps I",
-    "Fundamentals of Cybersecurity"
-  ],
-  "status": [
-    "Completed",
-    "Final assessment pending"
-  ],
-  "projects": [
-    [
-      "Smart Campus Room Availability",
-      "A web project about campus room availability, with Vitest among its tools."
-    ],
-    [
-      "Stockroom — Inventory Management System",
-      "An inventory management project using Angular and Django with SQLite."
-    ],
-    [
-      "DevOps CI/CD Project",
-      "A project focused on CI/CD with GitLab, Docker, Linux, and PostgreSQL."
-    ],
-    [
-      "Database SQL and Migrations",
-      "A PostgreSQL project focused on SQL and database migrations with Flyway, PgBouncer, and Docker."
-    ],
-    [
-      "Bank Marketing Classification",
-      "A Python project exploring classification and data analysis in bank marketing."
-    ]
-  ],
+  "courses": {
+    "databases": "Databases",
+    "web": "Web Development",
+    "ml": "Introduction to Machine Learning",
+    "networks": "IT Infrastructure and Computer Networks",
+    "devops": "DevOps I",
+    "cybersecurity": "Fundamentals of Cybersecurity"
+  },
+  "status": {
+    "completed": "Completed",
+    "pending": "Final assessment pending"
+  },
+  "projects": {
+    "smart-campus": {
+      "title": "Smart Campus Room Availability",
+      "description": "A web project about campus room availability, with Vitest among its tools."
+    },
+    "stockroom": {
+      "title": "Stockroom — Inventory Management System",
+      "description": "An inventory management project using Angular and Django with SQLite."
+    },
+    "devops-cicd": {
+      "title": "DevOps CI/CD Project",
+      "description": "A project focused on CI/CD with GitLab, Docker, Linux, and PostgreSQL."
+    },
+    "sql-migrations": {
+      "title": "Database SQL and Migrations",
+      "description": "A PostgreSQL project focused on SQL and database migrations with Flyway, PgBouncer, and Docker."
+    },
+    "bank-marketing": {
+      "title": "Bank Marketing Classification",
+      "description": "A Python project exploring classification and data analysis in bank marketing."
+    }
+  },
   "achievement": "Third place as part of a team in Agentic Football Cup at Halyk OIY Tech 2026.",
   "activities": [
     "Hackathon participation",
@@ -98,10 +99,11 @@
   "skills": {
     "title": "Skills & Technologies",
     "note": "Tools named in my projects and developer profiles.",
-    "groups": [
-      "Web development",
-      "Infrastructure & version control",
-      "Data & databases"
-    ]
-  }
+    "groups": {
+      "web": "Web development",
+      "infrastructure": "Infrastructure & version control",
+      "data": "Data & databases"
+    }
+  },
+  "learningPortfolio": "Software Engineering is part of my learning portfolio."
 }

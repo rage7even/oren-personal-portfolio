@@ -1,4 +1,4 @@
-import { contacts, courseStatus, languages, projects, sections, skillGroups } from './config.mjs';
+import { contacts, courses, languages, projects, sections, skillGroups } from './config.mjs';
 
 const escape = value => String(value).replace(/[&<>"']/g, char =>
   ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
@@ -7,16 +7,27 @@ const list = (items, className) => '<ul class="' + className + '">' +
 
 export function renderPage(locale, copy) {
   const { ui } = copy;
-  const [about, education, projectLabel, , , interestLabel, contactLabel] = ui.sections.map(escape);
-  const sectionLinks = sections.map((id, index) =>
-    '<a href="#' + id + '">' + escape(ui.sections[index]) + '</a>').join('');
+  const label = id => escape(ui.sections[id]);
+  const checkKeys = (name, record, keys) => {
+    if (!record || Array.isArray(record) || Object.keys(record).length !== keys.length ||
+        keys.some(key => !Object.hasOwn(record, key))) {
+      throw new Error(locale + ': invalid keys in ' + name);
+    }
+  };
+  checkKeys('navigation', ui.sections, sections);
+  checkKeys('courses', copy.courses, Object.keys(courses));
+  checkKeys('course statuses', copy.status, ['completed', 'pending']);
+  checkKeys('projects', copy.projects, projects.map(project => project.id));
+  checkKeys('skills', copy.skills.groups, Object.keys(skillGroups));
+  const sectionLinks = sections.map(id =>
+    '<a href="#' + id + '">' + label(id) + '</a>').join('');
   const localeLinks = Object.entries(languages).map(([code, name]) =>
     '<a href="/' + code + '/" data-locale="' + code + '" lang="' + code + '" hreflang="' + code + '"' +
     (code === locale ? ' aria-current="page"' : '') + '>' + escape(name) + '</a>').join('');
   const alternates = Object.keys(languages).map(code =>
     '<link rel="alternate" hreflang="' + code + '" href="/' + code + '/">').join('\n');
-  const cards = projects.map(({ stack, demo }, index) => {
-    const [title, description] = copy.projects[index];
+  const cards = projects.map(({ id, stack, demo }) => {
+    const { title, description } = copy.projects[id];
     return `<article class="project">
       <p class="eyebrow">${escape(ui.individual)}</p>
       <h3>${escape(title)}</h3>
@@ -25,10 +36,9 @@ export function renderPage(locale, copy) {
       ${demo ? '<a class="demo-link" href="' + escape(demo) + '" aria-label="' + escape(ui.demo + ': ' + title) + '">' + escape(ui.demo) + '</a>' : ''}
     </article>`;
   }).join('');
-  const courses = copy.courses.map((course, index) =>
-    '<li><span>' + escape(course) + '</span>' +
-    (Object.hasOwn(courseStatus, index) ? '<span class="status">' +
-      escape(copy.status[courseStatus[index]]) + '</span>' : '') + '</li>').join('');
+  const courseRows = Object.entries(courses).map(([id, status]) =>
+    '<li><span>' + escape(copy.courses[id]) + '</span>' +
+    (status ? '<span class="status">' + escape(copy.status[status]) + '</span>' : '') + '</li>').join('');
   const contactLinks = Object.entries(contacts).map(([name, url]) =>
     '<a href="' + escape(url) + '">' + escape(name === 'email' ? ui.email : name) + ' <span aria-hidden="true">↗</span></a>').join('');
 
@@ -57,7 +67,7 @@ ${alternates}
   </div>
 </header>
 <main id="main" tabindex="-1">
-  <section id="about" data-section tabindex="-1" aria-label="${about}" class="hero">
+  <section id="about" data-section tabindex="-1" aria-label="${label('about')}" class="hero">
     <div class="wrap hero-inner">
       <div class="hero-content">
         <p class="eyebrow">${escape(ui.intro)}</p>
@@ -77,21 +87,23 @@ ${alternates}
   </section>
   <section id="education" data-section tabindex="-1" class="band">
     <div class="wrap section-grid">
-      <h2>${education}</h2>
+      <h2>${label('education')}</h2>
       <div>
         <div class="education-pair">
           <div><h3>${escape(ui.study)}</h3><p>${escape(copy.education[0])}</p></div>
           <div><h3>${escape(ui.school)}</h3><p>${escape(copy.education[1])}</p></div>
         </div>
         <h3 class="course-title">${escape(ui.courses)}</h3>
-        <ul class="courses">${courses}</ul>
+        <ul class="courses">${courseRows}</ul>
+        <p class="section-note">${escape(copy.learningPortfolio)}</p>
       </div>
     </div>
   </section>
   <section id="projects" data-section tabindex="-1" class="band projects-band">
     <div class="wrap">
-      <h2>${projectLabel}</h2>
+      <h2>${label('projects')}</h2>
       <p class="section-note">${escape(ui.projectNote)}</p>
+      <p class="section-note">${escape(ui.projectStatus)}</p>
       <div class="project-grid">${cards}</div>
     </div>
   </section>
@@ -99,7 +111,7 @@ ${alternates}
     <div class="wrap">
       <h2>${escape(copy.skills.title)}</h2>
       <p class="section-note">${escape(copy.skills.note)}</p>
-      <div class="skill-grid">${skillGroups.map((tools, index) => `<div class="skill-group"><h3>${escape(copy.skills.groups[index])}</h3>${list(tools, 'tags')}</div>`).join('')}</div>
+      <div class="skill-grid">${Object.entries(skillGroups).map(([id, tools]) => `<div class="skill-group"><h3>${escape(copy.skills.groups[id])}</h3>${list(tools, 'tags')}</div>`).join('')}</div>
     </div>
   </section>
   <section id="activities" data-section tabindex="-1" class="band activities-band">
@@ -113,7 +125,7 @@ ${alternates}
   </section>
   <section id="interests" data-section tabindex="-1" class="band interests-band">
     <div class="wrap section-grid">
-      <h2>${interestLabel}</h2>
+      <h2>${label('interests')}</h2>
       <div class="interest-block">
         <div><h3>${escape(ui.technical)}</h3>${list(copy.interests.slice(0, 5), 'tags')}</div>
         <div><h3>${escape(ui.personal)}</h3>${list(copy.interests.slice(5), 'tags')}</div>
@@ -123,7 +135,7 @@ ${alternates}
   </section>
   <section id="contact" data-section tabindex="-1" class="band contact-band">
     <div class="wrap section-grid">
-      <h2>${contactLabel}</h2>
+      <h2>${label('contact')}</h2>
       <div><p>${escape(copy.contact)}</p><div class="contact-links">${contactLinks}</div></div>
     </div>
   </section>

@@ -8,15 +8,18 @@ export const contacts = {
   email: 'mailto:erkinbekoren@gmail.com',
 };
 export const projects = [
-  { stack: ['React', 'TypeScript', 'Vite', 'Vitest'], demo: 'https://smart-campus-room-av-6i35.bolt.host' },
-  { stack: ['Angular', 'Django', 'Python', 'SQLite'], demoCandidate: 'https://stockroom-3494.onrender.com/' },
-  { stack: ['Docker', 'GitLab CI/CD', 'PostgreSQL', 'Linux'] },
-  { stack: ['PostgreSQL', 'SQL', 'Flyway', 'PgBouncer', 'Docker'] },
-  { stack: ['Python'] },
+  { id: 'smart-campus', stack: ['React', 'TypeScript', 'Vite', 'Vitest'], demo: 'https://smart-campus-room-av-6i35.bolt.host' },
+  { id: 'stockroom', stack: ['Angular', 'Django', 'Python', 'SQLite'], demoCandidate: 'https://stockroom-3494.onrender.com/' },
+  { id: 'devops-cicd', stack: ['Docker', 'GitLab CI/CD', 'PostgreSQL', 'Linux'] },
+  { id: 'sql-migrations', stack: ['PostgreSQL', 'SQL', 'Flyway', 'PgBouncer', 'Docker'] },
+  { id: 'bank-marketing', stack: ['Python'] },
 ];
-export const skillGroups = [
-  ['React', 'TypeScript', 'Vite', 'Vitest', 'Angular', 'Django'],
-  ['Docker', 'Linux', 'Git', 'GitHub', 'GitLab', 'GitLab CI/CD'],
-  ['Python', 'PostgreSQL', 'SQLite', 'SQL', 'Flyway', 'PgBouncer'],
-];
-export const courseStatus = { 3: 0, 4: 1, 5: 1 };
+export const skillGroups = {
+  web: ['React', 'TypeScript', 'Vite', 'Vitest', 'Angular', 'Django'],
+  infrastructure: ['Docker', 'Linux', 'Git', 'GitHub', 'GitLab', 'GitLab CI/CD'],
+  data: ['Python', 'PostgreSQL', 'SQLite', 'SQL', 'Flyway', 'PgBouncer'],
+};
+export const courses = {
+  databases: null, web: null, ml: null,
+  networks: 'completed', devops: 'pending', cybersecurity: 'pending',
+};
