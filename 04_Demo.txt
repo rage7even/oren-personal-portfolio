@@ -3,8 +3,10 @@ Public HTTPS URL: https://oren-personal-portfolio.vercel.app/
 Source repository: https://github.com/rage7even/oren-personal-portfolio
 Observed on: December 5, 2026 (Oren's local date)
 
-Release source: GitHub main was e1b099af689a2814680125b506086267c67f95f6 ("Record final local checks and assignment evidence"). GitHub reported a successful Vercel deployment status for that SHA. Oren reported Vercel Production Ready with that source; the production URL-to-SHA association was not independently verified because the deployment detail page required sign-in.
+Release commit: a290a9d09d4dcec1e0b3d4cf4a56cbcbf8e1cc56
+GitHub main and the Vercel success status identify this commit. All six public files matched the output built locally from that commit by SHA-256.
 
-Available on the public site: English, Kazakh and Russian; Smart Campus demo link; public contact links. Stockroom reached its sign-in/demo landing page and was added locally only; the public release does not yet list its link. No signed-in workflow was tested. LinkedIn returned an access challenge in the test browser. The email link was checked as markup; no message was sent. Without JavaScript, language links open the selected locale at the top of the page.
+Portfolio languages: English, Kazakh, Russian.
+Project demos: Smart Campus and Stockroom. The Stockroom link is visible in all three portfolio languages and opened its sign-in/demo landing page. Authenticated workflows were not tested. LinkedIn presented an access challenge during the prior hosted check. With JavaScript disabled, locale links open the chosen language at the top.
 
 Hosting deviation DEV-01: Vercel was used. The written assignment specifies InfinityFree. No exception request, teacher approval, or supervision checkpoint is documented.

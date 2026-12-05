@@ -61,3 +61,17 @@ Public target: [Oren's portfolio](https://oren-personal-portfolio.vercel.app/). 
 | L-H01 | Local Stockroom follow-up only | Windows PowerShell, Node.js 24.13.1, `npm.cmd run check`: passed. Local Chromium loaded each project section and found one visible Stockroom URL with a localized accessible name per locale. This change has not been pushed or deployed. |
 
 The command-line GitHub and Vercel connection attempts failed from the shell; browser observations above were successful within the listed scope. No real-device, third-party participant, full accessibility, Lighthouse, cross-browser, signed-in demo, or exhaustive hosted privacy tests were executed. DEV-01 remains recorded: Vercel was used while the written requirement specifies InfinityFree. No exception request, approval or teacher checkpoint is documented.
+
+## Stockroom release verification · 2026-12-05
+
+Public HTTPS site: [Oren's portfolio](https://oren-personal-portfolio.vercel.app/). Tested release: `a290a9d09d4dcec1e0b3d4cf4a56cbcbf8e1cc56`. Evidence: AI-RELEASE-01. The documentation follow-up is local only and is separate from this release.
+
+| ID | Environment and check | Observed result |
+|---|---|---|
+| S-01 | Git, PowerShell, live `git ls-remote` and non-force `git push` | Clean working tree. Release diff includes the Stockroom config line and three related documentation files. No private evidence or generated output was tracked. Live main was `e1b099af689a2814680125b506086267c67f95f6` before the fast-forward and `a290a9d09d4dcec1e0b3d4cf4a56cbcbf8e1cc56` afterward. |
+| S-02 | Windows PowerShell, Node.js 24.13.1, `npm.cmd run check` | Passed build, JS syntax, four route smoke checks, translation bindings, unexpected-file guard, local script/style and private boundary assertions. |
+| S-03 | Exact-SHA GitHub status API and PowerShell HTTPS | GitHub recorded [Vercel deployment success](https://api.github.com/repos/rage7even/oren-personal-portfolio/commits/a290a9d09d4dcec1e0b3d4cf4a56cbcbf8e1cc56/status). Public root, EN, KK, RU, JS and CSS all returned HTTP 200 and matched `dist/` from the tested SHA by SHA-256. The verification used the public build and status rather than a signed-in dashboard. |
+| S-04 | Windows in-app Chromium, desktop 1440 × 900 and narrow 375 × 812 | EN and KK at desktop and RU at narrow each showed the localized Stockroom link on its Projects card, with the same expected href and no measured horizontal overflow. EN→KK (click) and KK→RU (keyboard) preserved `#projects`. |
+| S-05 | Same browser, activated the RU Stockroom link | Reached the Stockroom sign-in/demo landing page at `https://stockroom-3494.onrender.com/#/`. The app added its own fragment to the configured URL. No sign-in, inventory change, or authenticated flow was exercised. |
+
+No participant, real-device, teacher, accessibility conformance, or performance checks were executed for this release. Vercel was used while the written assignment specifies InfinityFree; no teacher approval or exception request is documented.

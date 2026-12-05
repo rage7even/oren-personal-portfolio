@@ -56,3 +56,7 @@ See [VERIFICATION.md](VERIFICATION.md) for actual hosted checks, evidence and li
 - AC-07, AC-09, AC-24: profile and project destination observations in H-05/H-06. LinkedIn profile remains unverified; no email or signed-in demo workflow. Stockroom link verified locally only (L-H01).
 - AC-10, AC-19: the public site loaded over HTTPS and the sampled private route returned 404 (H-01/H-07). Exhaustive deployment artifact and hosted privacy audits are untested.
 - AC-11/12: AI-HOST-01 records this exchange. Teacher evidence and final dispositions remain pending. H-08 separates independently verified GitHub status from owner-reported production attribution.
+
+## Stockroom release traceability · 2026-12-05
+
+AC-02/04: sampled hosted Projects locale switching and layouts (S-04). AC-07/24: all three public Stockroom links now point to the supplied demo, and activating the Russian link reached its landing page (S-04–05). AC-10/19: the six public HTTPS files matched the release output; this is a file comparison, not an exhaustive hosted security audit (S-01–03). AC-11/12: AI-RELEASE-01 records this separate release exchange. No teacher or participant evidence was supplied. See [VERIFICATION.md](VERIFICATION.md).
