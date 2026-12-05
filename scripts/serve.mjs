@@ -8,7 +8,7 @@ const files = new Map([
   ...['en', 'kk', 'ru'].map(lang => ['/' + lang + '/', [lang + '/index.html', 'text/html']]),
   ['/assets/style.css', ['assets/style.css', 'text/css']],
   ['/assets/site.js', ['assets/site.js', 'text/javascript']],
-  ...['oren.webp', 'agentic-football.webp'].map(name => ['/assets/' + name, ['assets/' + name, 'image/webp']]),
+  ...['oren.webp', 'agentic-football.webp', 'kbtu.webp', 'site.webp'].map(name => ['/assets/' + name, ['assets/' + name, 'image/webp']]),
 ]);
 
 export function createPreview() {

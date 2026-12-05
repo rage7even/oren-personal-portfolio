@@ -44,6 +44,8 @@ export function renderPage(locale, copy) {
 
   const photoAlt = { en: ['Portrait of Oren', 'Team at the Agentic Football Cup award ceremony'], kk: ['Ореннің портреті', 'Agentic Football Cup марапаттау рәсіміндегі команда'], ru: ['Портрет Орена', 'Команда на церемонии награждения Agentic Football Cup'] }[locale];
 
+  const logoAlt = { en: ['KBTU logo', 'School of Information Technology and Engineering emblem'], kk: ['ҚБТУ логотипі', 'Ақпараттық технологиялар және инженерия мектебінің эмблемасы'], ru: ['Логотип КБТУ', 'Эмблема Школы информационных технологий и инженерии'] }[locale];
+
   return `<!doctype html>
 <html lang="${locale}">
 <head>
@@ -89,7 +91,7 @@ ${alternates}
   </section>
   <section id="education" data-section tabindex="-1" class="band">
     <div class="wrap section-grid">
-      <h2>${label('education')}</h2>
+      <div class="education-heading"><h2>${label('education')}</h2><div class="education-identity"><img src="/assets/kbtu.webp" width="600" height="600" alt="${escape(logoAlt[0])}"><img src="/assets/site.webp" width="600" height="365" alt="${escape(logoAlt[1])}"></div></div>
       <div>
         <div class="education-pair">
           <div><h3>${escape(ui.study)}</h3><p>${escape(copy.education[0])}</p></div>

@@ -76,10 +76,10 @@ try {
     for (const { demoCandidate } of projects) if (demoCandidate) assert.ok(!html.includes(demoCandidate));
     for (const { demo } of projects) if (demo) assert.ok(html.includes('href="' + demo + '"'));
     assert.doesNotMatch(html, /<(iframe|form)\b/);
-    assert.equal((html.match(/<img\b/g) ?? []).length, 2);
-    for (const photo of ['oren.webp', 'agentic-football.webp']) assert.ok(html.includes('/assets/' + photo));
+    assert.equal((html.match(/<img\b/g) ?? []).length, 4);
+    for (const photo of ['oren.webp', 'agentic-football.webp', 'kbtu.webp', 'site.webp']) assert.ok(html.includes('/assets/' + photo));
   }
-  for (const [path, contentType] of [['style.css', 'text/css'], ['site.js', 'text/javascript'], ['oren.webp', 'image/webp'], ['agentic-football.webp', 'image/webp']]) {
+  for (const [path, contentType] of [['style.css', 'text/css'], ['site.js', 'text/javascript'], ['oren.webp', 'image/webp'], ['agentic-football.webp', 'image/webp'], ['kbtu.webp', 'image/webp'], ['site.webp', 'image/webp']]) {
     const response = await fetch(origin + '/assets/' + path);
     assert.equal(response.status, 200);
     assert.ok(response.headers.get('content-type').startsWith(contentType));

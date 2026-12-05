@@ -6,7 +6,7 @@ import { checkOutput } from './output.mjs';
 
 const output = new URL('../dist/', import.meta.url);
 const assets = ['style.css', 'site.js'];
-const images = ['oren.webp', 'agentic-football.webp'];
+const images = ['oren.webp', 'agentic-football.webp', 'kbtu.webp', 'site.webp'];
 const files = ['index.html', ...assets.map(file => 'assets/' + file), ...images.map(file => 'assets/' + file),
   ...Object.keys(languages).map(locale => locale + '/index.html')];
 const rendered = new Map();

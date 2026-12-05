@@ -63,6 +63,10 @@ h1 span { color: var(--blue); }
 .band { padding-block: clamp(2.9rem, 6vw, 5rem); }
 .section-grid { display: grid; grid-template-columns: minmax(0, .77fr) minmax(0, 1.23fr); gap: 1.25rem clamp(1.3rem, 4vw, 4.25rem); }
 .section-note { margin-top: .45rem; color: var(--muted); }
+.education-identity { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.6rem; align-items: center; }
+.education-identity img { display: block; width: min(42%, 9rem); height: 9rem; padding: .3rem; object-fit: contain; border-radius: .8rem; background: white; border: 1px solid var(--line); }
+.education-identity img + img { background: #151515; }
+@media (max-width: 46rem) { .education-identity { margin-top: .9rem; } .education-identity img { height: 7rem; width: 7rem; } }
 .education-pair, .skill-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
 .education-pair > div, .skill-group { padding: clamp(.9rem, 2.5vw, 1.35rem); border: 1px solid var(--line); border-radius: .8rem; background: var(--surface); }
 .education-pair p, .interest-block p { margin-top: .35rem; color: var(--muted); }
