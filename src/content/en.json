@@ -1,0 +1,95 @@
+{
+  "meta": [
+    "Oren — Information Systems Portfolio",
+    "Meet Oren, a third-year Information Systems student at KBTU. Explore selected courses, individual projects, activities, and contact links."
+  ],
+  "ui": {
+    "skip": "Skip to content",
+    "menu": "Menu",
+    "nav": "Main navigation",
+    "languages": "Choose language",
+    "sections": [
+      "About",
+      "Education",
+      "Projects",
+      "Activities",
+      "Interests & Goals",
+      "Contact"
+    ],
+    "privacy": "Privacy",
+    "individual": "Individual project",
+    "demo": "View demo",
+    "intro": "Information Systems student",
+    "browse": "Explore projects",
+    "projectNote": "Five individual projects across web development, infrastructure, databases, and machine learning.",
+    "courses": "Selected KBTU Courses",
+    "activityTitle": "Activities & Achievement",
+    "technical": "Technical interests",
+    "personal": "Outside technology",
+    "goals": "What I’m working toward",
+    "study": "Current studies",
+    "school": "Previous school",
+    "email": "Email"
+  },
+  "bio": "I’m a third-year bachelor’s student at Kazakhstan-British Technical University (KBTU), interested in backend development, infrastructure, and machine learning.",
+  "education": [
+    "Information Systems, School of Information Technology and Engineering, Kazakhstan-British Technical University (KBTU).",
+    "Kalpe School, Kalpe village."
+  ],
+  "courses": [
+    "Databases",
+    "Web Development",
+    "Introduction to Machine Learning",
+    "IT Infrastructure and Computer Networks",
+    "DevOps I",
+    "Fundamentals of Cybersecurity"
+  ],
+  "status": [
+    "Completed",
+    "Final assessment pending"
+  ],
+  "projects": [
+    [
+      "Smart Campus Room Availability",
+      "A web project about campus room availability, with Vitest among its tools."
+    ],
+    [
+      "Stockroom — Inventory Management System",
+      "An inventory management project using Angular and Django with SQLite."
+    ],
+    [
+      "DevOps CI/CD Project",
+      "A project focused on CI/CD with GitLab, Docker, Linux, and PostgreSQL."
+    ],
+    [
+      "Database SQL and Migrations",
+      "A PostgreSQL project focused on SQL and database migrations with Flyway, PgBouncer, and Docker."
+    ],
+    [
+      "Bank Marketing Classification",
+      "A Python project exploring classification and data analysis in bank marketing."
+    ]
+  ],
+  "achievement": "Third place as part of a team in Agentic Football Cup at Halyk OIY Tech 2026.",
+  "activities": [
+    "Hackathon participation",
+    "Independent learning",
+    "Practical individual IT projects"
+  ],
+  "interests": [
+    "Software engineering",
+    "Backend development",
+    "DevOps",
+    "Machine learning",
+    "Programming",
+    "Space",
+    "Science",
+    "Video games",
+    "Anime",
+    "Music",
+    "Travel"
+  ],
+  "goalText": "I want to build skills in software engineering, backend development, DevOps, data engineering, databases, cloud infrastructure, and machine learning, and gain internship experience.",
+  "contact": "Find me on GitHub or LinkedIn, or get in touch by email.",
+  "privacy": "This site has no accounts, contact forms, or site analytics. The hosting provider may process connection information when you visit. External sites and email services have their own privacy practices."
+}
