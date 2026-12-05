@@ -17,3 +17,29 @@ Use this register for current results. The earlier detailed entries in TRACEABIL
 Pending: Oren's project status and translation review, official names and pending-assessment wording, complete accessibility and assistive-technology review, 200% text zoom, reduced-motion emulation, real-device and cross-browser coverage, Lighthouse and hosted HTTPS/privacy checks. No actual observation has been recorded for these checks in this iteration.
 
 Teacher supervision and hosting deviation DEV-01: pending evidence. The assignment specifies InfinityFree and Vercel Hobby is intended. No checkpoint date, feedback, exception request, approval, or deployment is documented.
+
+## Final local review · 2026-12-05
+
+Tested site commit: `486def61934fb9e4c0675792b1f7651f917c5cef`. Evidence exchange: AI-LOCAL-01. **A** = Windows PowerShell and Node.js 24.13.1, `npm.cmd run check`. **I** = read-only Node inspection of the rebuilt `dist/`. **B** = Windows in-app Chromium (Chrome 158.0.0.0), loopback preview from `scripts/serve.mjs`; desktop override 1440 × 900 and narrow override 320 × 720 where noted. **E** = the same browser visiting the supplied external URL directly on December 5, 2026 (Oren's local date). These are 17 distinct executed checks, including two external observations with limited scope.
+
+| Check | Environment | Actual result | Evidence |
+|---|---|---|---|
+| R-01 Build and JS syntax | A | Pass. Static generation and `node --check src/site.js` completed. | npm output, AI-LOCAL-01 |
+| R-02 HTTP roots and assets | A | Pass. Four routes returned HTML and both first-party assets returned the expected content types. | `scripts/check.mjs` |
+| R-03 Localized metadata | A, B desktop | Pass. English, Kazakh and Russian each had its own language identifier, title and description. | Locale inventories and browser DOM |
+| R-04 Required section structure | I, B desktop | Pass. About, Education, Projects, Skills, Activities, Interests, Contact and Privacy present in each locale. | Exact rendered HTML and browser DOM |
+| R-05 Contact markup | A, I, B desktop | Pass. GitHub, GitLab, LinkedIn and email appear in all locales and destinations match configuration. Account destinations and mail clients were not opened. | Browser DOM and HTTP assertions |
+| R-06 Education note | I, B desktop | Pass. The localized Software Engineering learning-portfolio note is present in all three locales and states no grade or completed assessment. | Browser DOM |
+| R-07 Privacy copy and local assets | I, B desktop | Pass for local scope. Localized statements present in all locales. HTML loads only local CSS and JS. Hosting behavior remains untested. | Browser DOM and output inspection |
+| R-08 Projects and technology badges | A, B desktop | Pass. Five cards and 18 skills badges in each locale. | `scripts/check.mjs`; browser DOM |
+| R-09 Public status notice | I, B desktop | Pass. Only the project intro remains in each locale. No completion claims were added. | Source diff and browser DOM |
+| R-10 Keyed translations | A | Pass. Reordered entries produced identical output, and a missing course key was rejected. | `scripts/check.mjs` |
+| R-11 Unexpected-file guard | A | Pass. A temporary unexpected file was rejected and remained unchanged during the check. | `scripts/check.mjs` |
+| R-12 Exact output inventory | I, A | Pass. Four HTML documents and two local assets only. No private evidence or academic documents and no matching public references. Local private route checks returned 404. | Node listing and `scripts/check.mjs` |
+| R-13 Narrow keyboard menu | B 320 × 720 | Pass. Tab from final menu item reached English with visible 3 px focus and closed menu. | Browser focus and disclosure state |
+| R-14 Focus-aware language switching | B 320 × 720 | Pass. Tab from the Projects demo link moved into Contact. EN→KK→RU kept `#contact`. | Browser URL and link inspection |
+| R-15 Script-free deep link and fallback | B 320 × 720, local CSP `script-src 'none'` | Direct Russian Skills heading cleared the sticky header. No horizontal page overflow. Language control opened `/en/` at the top as documented. | Browser geometry and URL |
+| R-16 Smart Campus reachability | E | Availability checker, room filters and time inputs loaded. No booking workflow action was executed. Demo link remains in portfolio. | Browser AX tree; [Smart Campus](https://smart-campus-room-av-6i35.bolt.host/) |
+| R-17 Stockroom reachability | E | Render's wake-up screen appeared first. On follow-up the Stockroom sign-in/demo landing page loaded. No sign-in or inventory action was executed. The link remains withheld pending Oren's publication decision. | Browser AX tree; [Stockroom](https://stockroom-3494.onrender.com/) |
+
+Not executed in this iteration: participant tests, fluent-language review, official terminology/academic fact confirmation, full accessibility/assistive technology, 200% zoom and reduced-motion verification, real devices and other browsers, three-run Lighthouse scores, external contact/mail workflows, and hosted HTTPS/privacy checks. Prior observations remain above. DEV-01 is unchanged: Vercel Hobby is Oren's chosen deviation from the written InfinityFree requirement. No exception request, teacher approval, supervision checkpoint or deployment is documented.

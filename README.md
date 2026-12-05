@@ -47,3 +47,9 @@ The visually inspected [portfolio reference](https://software-engineering-tsiss.
 ## Review fixes
 
 Current results and pending checks are recorded in [VERIFICATION.md](VERIFICATION.md). Keep locale keys aligned with `src/config.mjs`. The build rejects unexpected items in `dist/` without deleting them. Inspect and move any unrelated file before rebuilding.
+
+## Final local review and later release
+
+See [VERIFICATION.md](VERIFICATION.md), [ACCEPTANCE.md](ACCEPTANCE.md), and the unfilled [participant test script](PARTICIPANT-TEST.md). Section-aware language switching requires JavaScript because the static pages cannot pass the active section to the target locale. JavaScript-free language links open the equivalent locale at its top; section anchors and the native menu still work. A duplicate static selector for every section was deferred to keep navigation and maintenance simple.
+
+After Oren authorizes release and the hosting deviation is resolved for submission, run `npm.cmd run check` from a clean review commit. For a later Vercel Hobby release, use the existing `vercel.json` with `npm run build` and publish only `dist/`; no secrets or private evidence are required. Verify the hosted HTTPS URL, locale routes, anchors, narrow menu, and privacy boundaries, then record the result and URL. [Vercel Hobby](https://vercel.com/docs/plans/hobby) · [Vercel deployments](https://vercel.com/docs/deployments).
