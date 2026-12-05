@@ -103,7 +103,6 @@ ${alternates}
     <div class="wrap">
       <h2>${label('projects')}</h2>
       <p class="section-note">${escape(ui.projectNote)}</p>
-      <p class="section-note">${escape(ui.projectStatus)}</p>
       <div class="project-grid">${cards}</div>
     </div>
   </section>
