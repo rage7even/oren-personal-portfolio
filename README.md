@@ -35,3 +35,11 @@ The five descriptions summarize only Oren’s supplied titles and technologies. 
 Save the complete implementation prompt and response together as **AI-IMP-01**, separate from public files. Keep private evidence outside the repository or in its ignored `.evidence/` directory. For a restorable source snapshot, copy the complete project folder including hidden `.git`, or run `git bundle create ../oren-iteration-1.bundle main` from this repo. Record `git rev-parse HEAD` with the exchange and any screenshots.
 
 Capture representative desktop and mobile screenshots and a short keyboard/language-switching walkthrough. Record the locale, viewport/device, browser version, date, actual observation, and commit. Smart Campus loaded and is linked locally. Stockroom showed a hosting wake-up page and remains unlinked. Recheck both before publication.
+
+## Redesign iteration
+
+The light blue layout uses deep navy and teal accents. The original profile artwork uses CSS layers and shows Oren's name and program. Education uses split cards and a course list. The project grid has two wider introductory cards, followed by three compact cards. A separate technology section groups text badges by purpose, the achievement sits in a navy band, and contact links include GitLab.
+
+The source for the profile artwork and badges is `src/style.css` and the shared page renderer. No third-party icons, logos, photographs, fonts, or artwork are bundled. Technology names are plain text. Arrow characters are ordinary text glyphs hidden from assistive technology when decorative. No external asset attribution is required.
+
+The visually inspected [portfolio reference](https://software-engineering-tsiss.vercel.app/#about) informed the general emphasis on typography, a profile area, and cards. Its assets, copy, and code are not part of this project. See TRACEABILITY.md for actual results and the scope of the no-script fallback.

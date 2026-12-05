@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { once } from 'node:events';
 import { readFile } from 'node:fs/promises';
 import { createPreview } from './serve.mjs';
-import { contacts, defaultLanguage, languages, projects, sections } from '../src/config.mjs';
+import { contacts, defaultLanguage, languages, projects, sections, skillGroups } from '../src/config.mjs';
 
 const localeCodes = Object.keys(languages);
 const copies = await Promise.all(localeCodes.map(async code =>
@@ -39,6 +39,8 @@ try {
     assert.equal((html.match(/class="project"/g) ?? []).length, projects.length);
     for (const anchor of [...sections, 'privacy', 'main']) assert.ok(html.includes('id="' + anchor + '"'), anchor);
     for (const target of localeCodes) assert.ok(html.includes('href="/' + target + '/" data-locale='));
+    assert.equal((html.match(/class="skill-group"/g) ?? []).length, skillGroups.length);
+    for (const skill of skillGroups.flat()) assert.ok(html.includes('<li>' + skill + '</li>'), skill);
     for (const contact of Object.values(contacts)) assert.ok(html.includes('href="' + contact + '"'));
     for (const { demoCandidate } of projects) if (demoCandidate) assert.ok(!html.includes(demoCandidate));
     for (const { demo } of projects) if (demo) assert.ok(html.includes('href="' + demo + '"'));
@@ -52,7 +54,7 @@ try {
   for (const path of ['/src/config.mjs', '/README.md', '/.evidence/', '/missing']) {
     assert.equal((await fetch(origin + path)).status, 404);
   }
-  console.log('PASS: Four local routes, locale metadata/anchors, five cards per page, contact and demo link rules, and public file boundaries.');
+  console.log('PASS: Four local routes, locale metadata/anchors, five cards per page, technology badges, contact and demo link rules, and public file boundaries.');
 } finally {
   await new Promise((resolve, reject) => server.close(error => error ? reject(error) : resolve()));
 }

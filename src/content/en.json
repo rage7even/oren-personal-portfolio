@@ -12,6 +12,7 @@
       "About",
       "Education",
       "Projects",
+      "Skills",
       "Activities",
       "Interests & Goals",
       "Contact"
@@ -29,7 +30,9 @@
     "goals": "What I’m working toward",
     "study": "Current studies",
     "school": "Previous school",
-    "email": "Email"
+    "email": "Email",
+    "contactAction": "Get in touch",
+    "profile": "KBTU · Information Systems"
   },
   "bio": "I’m a third-year bachelor’s student at Kazakhstan-British Technical University (KBTU), interested in backend development, infrastructure, and machine learning.",
   "education": [
@@ -90,6 +93,15 @@
     "Travel"
   ],
   "goalText": "I want to build skills in software engineering, backend development, DevOps, data engineering, databases, cloud infrastructure, and machine learning, and gain internship experience.",
-  "contact": "Find me on GitHub or LinkedIn, or get in touch by email.",
-  "privacy": "This site has no accounts, contact forms, or site analytics. The hosting provider may process connection information when you visit. External sites and email services have their own privacy practices."
+  "contact": "Find me on GitHub, GitLab, or LinkedIn, or get in touch by email.",
+  "privacy": "This site has no accounts, contact forms, or site analytics. The hosting provider may process connection information when you visit. External sites and email services have their own privacy practices.",
+  "skills": {
+    "title": "Skills & Technologies",
+    "note": "Tools named in my projects and developer profiles.",
+    "groups": [
+      "Web development",
+      "Infrastructure & version control",
+      "Data & databases"
+    ]
+  }
 }

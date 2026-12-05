@@ -1,4 +1,4 @@
-import { contacts, courseStatus, languages, projects, sections } from './config.mjs';
+import { contacts, courseStatus, languages, projects, sections, skillGroups } from './config.mjs';
 
 const escape = value => String(value).replace(/[&<>"']/g, char =>
   ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
@@ -7,7 +7,7 @@ const list = (items, className) => '<ul class="' + className + '">' +
 
 export function renderPage(locale, copy) {
   const { ui } = copy;
-  const [about, education, projectLabel, , interestLabel, contactLabel] = ui.sections.map(escape);
+  const [about, education, projectLabel, , , interestLabel, contactLabel] = ui.sections.map(escape);
   const sectionLinks = sections.map((id, index) =>
     '<a href="#' + id + '">' + escape(ui.sections[index]) + '</a>').join('');
   const localeLinks = Object.entries(languages).map(([code, name]) =>
@@ -30,7 +30,7 @@ export function renderPage(locale, copy) {
     (Object.hasOwn(courseStatus, index) ? '<span class="status">' +
       escape(copy.status[courseStatus[index]]) + '</span>' : '') + '</li>').join('');
   const contactLinks = Object.entries(contacts).map(([name, url]) =>
-    '<a href="' + escape(url) + '">' + escape(name === 'email' ? ui.email : name) + '</a>').join('');
+    '<a href="' + escape(url) + '">' + escape(name === 'email' ? ui.email : name) + ' <span aria-hidden="true">↗</span></a>').join('');
 
   return `<!doctype html>
 <html lang="${locale}">
@@ -59,13 +59,20 @@ ${alternates}
 <main id="main" tabindex="-1">
   <section id="about" data-section tabindex="-1" aria-label="${about}" class="hero">
     <div class="wrap hero-inner">
-      <div>
-        <p class="eyebrow hero-label">${escape(ui.intro)}</p>
+      <div class="hero-content">
+        <p class="eyebrow">${escape(ui.intro)}</p>
         <h1>Oren<span>.</span></h1>
         <p class="hero-copy">${escape(copy.bio)}</p>
-        <a class="button" href="#projects">${escape(ui.browse)} <span aria-hidden="true">↘</span></a>
+        <div class="hero-actions">
+          <a class="button" href="#projects">${escape(ui.browse)} <span aria-hidden="true">↓</span></a>
+          <a class="button button-secondary" href="#contact">${escape(ui.contactAction)}</a>
+        </div>
       </div>
-      <div class="hero-art" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
+      <div class="profile-panel">
+        <div class="profile-art" aria-hidden="true"><i></i><i></i><i></i></div>
+        <strong>Oren</strong>
+        <p>${escape(ui.profile)}</p>
+      </div>
     </div>
   </section>
   <section id="education" data-section tabindex="-1" class="band">
@@ -88,7 +95,14 @@ ${alternates}
       <div class="project-grid">${cards}</div>
     </div>
   </section>
-  <section id="activities" data-section tabindex="-1" class="band">
+  <section id="skills" data-section tabindex="-1" class="band skills-band">
+    <div class="wrap">
+      <h2>${escape(copy.skills.title)}</h2>
+      <p class="section-note">${escape(copy.skills.note)}</p>
+      <div class="skill-grid">${skillGroups.map((tools, index) => `<div class="skill-group"><h3>${escape(copy.skills.groups[index])}</h3>${list(tools, 'tags')}</div>`).join('')}</div>
+    </div>
+  </section>
+  <section id="activities" data-section tabindex="-1" class="band activities-band">
     <div class="wrap section-grid">
       <h2>${escape(ui.activityTitle)}</h2>
       <div>
@@ -97,7 +111,7 @@ ${alternates}
       </div>
     </div>
   </section>
-  <section id="interests" data-section tabindex="-1" class="band">
+  <section id="interests" data-section tabindex="-1" class="band interests-band">
     <div class="wrap section-grid">
       <h2>${interestLabel}</h2>
       <div class="interest-block">
