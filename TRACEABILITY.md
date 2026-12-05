@@ -44,3 +44,5 @@ The in-app browser reached `/kk/#projects` by clicking from English Projects and
 | **US-09 / AC-11, AC-12** | AI-REDESIGN-01 preserves the exact prompt and complete final reply beside AI-IMP-01. The private evidence archive was excluded from the commit and public build. |
 
 Commands used: `npm.cmd run check` (build, JavaScript syntax, local HTTP and assertions), `node scripts/serve.mjs` (browser preview), `git fsck --full` (copied history), and `git diff --cached --check` (staged changes). The test-only no-script preview used the same local server with a `script-src 'none'` response header on a separate loopback port. No deployment was performed. DEV-01 remains open. The TSIS specifies InfinityFree and Oren intends to use Vercel Hobby. No exception request or approval is documented.
+
+Current check results are consolidated in [VERIFICATION.md](VERIFICATION.md). This document retains the historical traceability record.

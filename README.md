@@ -43,3 +43,7 @@ The light blue layout uses deep navy and teal accents. The original profile artw
 The source for the profile artwork and badges is `src/style.css` and the shared page renderer. No third-party icons, logos, photographs, fonts, or artwork are bundled. Technology names are plain text. Arrow characters are ordinary text glyphs hidden from assistive technology when decorative. No external asset attribution is required.
 
 The visually inspected [portfolio reference](https://software-engineering-tsiss.vercel.app/#about) informed the general emphasis on typography, a profile area, and cards. Its assets, copy, and code are not part of this project. See TRACEABILITY.md for actual results and the scope of the no-script fallback.
+
+## Review fixes
+
+Current results and pending checks are recorded in [VERIFICATION.md](VERIFICATION.md). Keep locale keys aligned with `src/config.mjs`. The build rejects unexpected items in `dist/` without deleting them. Inspect and move any unrelated file before rebuilding.
