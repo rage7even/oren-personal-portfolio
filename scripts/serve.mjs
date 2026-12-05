@@ -8,6 +8,7 @@ const files = new Map([
   ...['en', 'kk', 'ru'].map(lang => ['/' + lang + '/', [lang + '/index.html', 'text/html']]),
   ['/assets/style.css', ['assets/style.css', 'text/css']],
   ['/assets/site.js', ['assets/site.js', 'text/javascript']],
+  ...['oren.webp', 'agentic-football.webp'].map(name => ['/assets/' + name, ['assets/' + name, 'image/webp']]),
 ]);
 
 export function createPreview() {
@@ -28,7 +29,7 @@ export function createPreview() {
     }
     try {
       const body = await readFile(new URL(entry[0], root));
-      response.writeHead(200, { 'Content-Type': entry[1] + '; charset=utf-8' });
+      response.writeHead(200, { 'Content-Type': entry[1] + (entry[1].startsWith('text/') ? '; charset=utf-8' : '') });
       response.end(request.method === 'HEAD' ? undefined : body);
     } catch {
       response.writeHead(500).end('Build the site before starting the preview.');

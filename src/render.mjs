@@ -42,6 +42,8 @@ export function renderPage(locale, copy) {
   const contactLinks = Object.entries(contacts).map(([name, url]) =>
     '<a href="' + escape(url) + '">' + escape(name === 'email' ? ui.email : name) + ' <span aria-hidden="true">↗</span></a>').join('');
 
+  const photoAlt = { en: ['Portrait of Oren', 'Team at the Agentic Football Cup award ceremony'], kk: ['Ореннің портреті', 'Agentic Football Cup марапаттау рәсіміндегі команда'], ru: ['Портрет Орена', 'Команда на церемонии награждения Agentic Football Cup'] }[locale];
+
   return `<!doctype html>
 <html lang="${locale}">
 <head>
@@ -79,7 +81,7 @@ ${alternates}
         </div>
       </div>
       <div class="profile-panel">
-        <div class="profile-art" aria-hidden="true"><i></i><i></i><i></i></div>
+        <img class="profile-photo" src="/assets/oren.webp" alt="${escape(photoAlt[0])}" width="797" height="1067" fetchpriority="high">
         <strong>Oren</strong>
         <p>${escape(ui.profile)}</p>
       </div>
@@ -118,6 +120,7 @@ ${alternates}
       <h2>${escape(ui.activityTitle)}</h2>
       <div>
         <p class="achievement">${escape(copy.achievement)}</p>
+        <figure class="achievement-photo"><img src="/assets/agentic-football.webp" alt="${escape(photoAlt[1])}" width="1400" height="934" loading="lazy" decoding="async"></figure>
         ${list(copy.activities, 'activities')}
       </div>
     </div>

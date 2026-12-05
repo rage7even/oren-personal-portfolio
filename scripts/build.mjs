@@ -6,7 +6,8 @@ import { checkOutput } from './output.mjs';
 
 const output = new URL('../dist/', import.meta.url);
 const assets = ['style.css', 'site.js'];
-const files = ['index.html', ...assets.map(file => 'assets/' + file),
+const images = ['oren.webp', 'agentic-football.webp'];
+const files = ['index.html', ...assets.map(file => 'assets/' + file), ...images.map(file => 'assets/' + file),
   ...Object.keys(languages).map(locale => locale + '/index.html')];
 const rendered = new Map();
 for (const locale of Object.keys(languages)) {
@@ -19,6 +20,7 @@ await mkdir(new URL('assets/', output), { recursive: true });
 for (const file of assets) {
   await copyFile(new URL('../src/' + file, import.meta.url), new URL('assets/' + file, output));
 }
+for (const file of images) await copyFile(new URL('../src/images/' + file, import.meta.url), new URL('assets/' + file, output));
 for (const [locale, html] of rendered) {
   const dir = new URL(locale + '/', output);
   await mkdir(dir, { recursive: true });

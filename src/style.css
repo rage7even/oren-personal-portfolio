@@ -52,6 +52,8 @@ h1 span { color: var(--blue); }
 .button-secondary { color: var(--ink); background: var(--surface); border: 1px solid var(--line); }
 .button-secondary:hover { color: var(--blue); background: #edf4ff; }
 .profile-panel { position: relative; isolation: isolate; display: grid; grid-column: 1; grid-row: 1; align-content: end; min-height: clamp(18rem, 32vw, 25rem); padding: clamp(1.15rem, 3vw, 2rem); overflow: hidden; border-radius: 1.4rem; color: #fff; background: radial-gradient(ellipse at 24% 18%, #24538b, transparent 62%), var(--navy); }
+.profile-photo { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
+.profile-panel::after { content: ""; position: absolute; z-index: -1; inset: 45% 0 0; background: linear-gradient(transparent, #102847e8); }
 .profile-art { position: absolute; z-index: -1; inset: 0; overflow: hidden; background: repeating-linear-gradient(90deg, #9bc5ff24 0 1px, transparent 1px 2rem), repeating-linear-gradient(0deg, #9bc5ff24 0 1px, transparent 1px 2rem); mask-image: linear-gradient(#000, transparent 88%); }
 .profile-art i { position: absolute; display: block; left: 16%; top: 10%; width: 67%; height: 43%; transform: skewY(-23deg); border: 1px solid #91e9df; border-radius: 2rem; background: linear-gradient(135deg, #58dccc49, #6da4ff14); }
 .profile-art i:nth-child(2) { translate: 0 15%; border-color: #a7c8ff; }
@@ -84,6 +86,8 @@ h1 span { color: var(--blue); }
 .activities-band { color: white; background: var(--navy); }
 .activities-band :focus-visible { outline-color: #8bf7eb; }
 .achievement { padding: .7rem 1rem; border-inline-start: .25rem solid #89e7d8; background: #1c3a60; font-size: clamp(1rem, 2.1vw, 1.35rem); font-weight: 700; }
+.achievement-photo { margin: 1rem 0 0; overflow: hidden; border: 1px solid #6d8eaa; border-radius: .8rem; }
+.achievement-photo img { display: block; width: 100%; height: auto; }
 .activities { margin-bottom: 0; padding-inline-start: 1.45rem; color: #d8e9fc; }
 .interests-band { background: #eff8f6; }
 .interests-band .section-grid { grid-template-columns: minmax(0, 1fr); }
@@ -112,7 +116,7 @@ footer p { margin-top: .35rem; }
   .hero-inner, .section-grid { grid-template-columns: minmax(0, 1fr); }
   .hero-content { grid-column: 1; }
   .interest-block { grid-template-columns: minmax(0, 1fr); }
-  .profile-panel { grid-row: 2; min-height: clamp(9rem, 41vw, 14rem); }
+  .profile-panel { grid-row: 2; min-height: clamp(18rem, 85vw, 27rem); }
   .project-grid, .skill-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .project, .project:nth-child(-n+2) { grid-column: auto; }
 }
