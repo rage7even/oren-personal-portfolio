@@ -75,3 +75,21 @@ Public HTTPS site: [Oren's portfolio](https://oren-personal-portfolio.vercel.app
 | S-05 | Same browser, activated the RU Stockroom link | Reached the Stockroom sign-in/demo landing page at `https://stockroom-3494.onrender.com/#/`. The app added its own fragment to the configured URL. No sign-in, inventory change, or authenticated flow was exercised. |
 
 No participant, real-device, teacher, accessibility conformance, or performance checks were executed for this release. Vercel was used while the written assignment specifies InfinityFree; no teacher approval or exception request is documented.
+
+## Graphite redesign · local verification · 2026-12-06
+
+Tested content and scripts are in the local redesign commit. No push or deployment was made. Historical hosted tests above still describe their respective releases. Evidence exchange: AI-DARK-01.
+
+| ID | Environment/check | Actual result |
+|---|---|---|
+| G-01 | Windows PowerShell, Node.js 24.13.1, `npm.cmd run check` | Passed static generation and syntax, all five HTTP routes, four translation inventories and names, ownership and learning tool checks, image and icon assets, stable keyed reordering, unexpected-file guard, and private boundary tests. |
+| G-02 | Windows in-app Chromium, viewport overrides 1440 × 900, 768 × 900, 390 × 844 and 320 × 720 | Sampled four locales at each size, confirmed names, selected language and Stockroom team labels. Only initial 320 px Kazakh Interests overflowed. Adjusted the small-screen heading size and retested all four at 320 × 720: no document or heading overflow. Inspected desktop portrait/hero and Japanese phone-size hero visually. |
+| G-03 | In-app Chromium keyboard, narrow viewport | EN→JA retained Education, JA→RU retained Projects, RU→KK retained Contact. Native section menu worked. Escape closed the language disclosure and restored a visible 3 px outline to its summary. |
+| G-04 | In-app Chromium, Japanese Projects, Enter | Networking 1, Data 1, DevOps/databases 2, Web/APIs 2, All 6. The selected filter reported its pressed state. There is no selectable empty category in current content. |
+| G-05 | In-app Chromium, native and controlled local clipboard checks | Japanese success text appeared on the native write path. Browser clipboard read-back was not independently confirmed through the tool. A separate loopback test fixture captured the exact public address sent to the API and showed Japanese success. A deliberately rejected write showed the Russian failure message, with mailto intact. No email was sent. |
+| G-06 | In-app Chromium with on-page control and loopback media fixtures | Reduce motion hid the canvas, removed hero animation and restored instant scroll; motion preference persisted between KK and JA. Controlled reduced-motion query disabled the toggle and motion. Controlled coarse-pointer query hid the canvas and prevented card lighting/tilt. No real touch device or OS preference was changed. |
+| G-07 | In-app Chromium, loopback response policy blocking scripts | All six Japanese projects remained visible; enhance-only filters and copy were hidden. On the Russian narrow page, the native menus were mutually exclusive, and email fallback remained. The language link opened the target locale at the top. |
+| G-08 | Node.js read-only output sizes and loopback fetches | 19 files. HTML + CSS + JS: 41,126–45,143 bytes raw, 11,988–12,989 bytes estimated gzip. Portrait 31,982 bytes; lazy award photo 169,274 bytes. Seven English HTML/CSS/JS/portrait loopback fetch sets gave a 4.875 ms median over six warm runs. This is a local transfer sample, not browser rendering time, FPS or hosted performance. |
+| G-09 | In-app Chromium, desktop Projects | Canvas was visible on a fine pointer, a click on the Smart Campus card set lighting and a nonzero tilt, Projects was marked current and the reading-progress bar updated. Idle and hidden-tab cancellation are implemented; browser frame and lifecycle profiling remain untested. |
+
+Not executed: physical-device and other-browser checks, fluent-language review, participant tests, Lighthouse, exhaustive accessibility, or hosted tests for this redesign. DEV-01 still records Vercel in place of the written InfinityFree requirement. No teacher approval, checkpoint or exception request is evidenced.

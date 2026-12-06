@@ -29,3 +29,21 @@ Baseline v0.2 plus AC-25 from the redesign. See [VERIFICATION.md](VERIFICATION.m
 | AC-23 | NFR-09 / US-05 | Audit every public claim and asset across locales. | Not executed as a complete owner audit. Source structure and localized notes were checked (R-04/06/08). |
 | AC-24 | NFR-10 / US-05 | Block outbound services and exercise the whole core flow. | Full blocked-service flow: Not executed. Local asset isolation and script-free sample are separate observations (R-07/15). Demo results dated in R-16/17. |
 | AC-25 | FR-15 / US-12 | Check localized skills categories and text badges for all routes. | Pass locally. Three localized categories, 18 text badges per locale, no proficiency scores (R-08 and smoke checks). |
+
+## Graphite redesign extension · December 6, 2026
+
+Existing IDs AC-01–25 retain their historical meaning and evidence. This extension adds the following tests for the new local build.
+
+| Criterion | Requirement | Acceptance test | Actual result |
+|---|---|---|---|
+| AC-26 | FR-16: four complete locale pages, EN default, exact names | Compare locale trees, names, metadata, document language, content and internal targets. | Automated pass and four-locale browser samples (G-01/02). Fluent review pending. |
+| AC-27 | FR-16: one selected-language disclosure and section preservation | Use keyboard to switch in Education, Projects and Contact, then dismiss with Escape. | Sampled browser pass, including restored focus and visible outline (G-03). |
+| AC-28 | FR-17: accessible category filters | Activate each tab-stop filter and verify counts and pressed state; exercise All and identify the empty state. | Five offered options reached the expected counts; All restored six (G-04). No user-selectable category is empty in this data set. |
+| AC-29 | FR-18: copy email with localized feedback and link fallback | Exercise allowed and rejected clipboard writes, then inspect the fallback href. | Japanese success text observed; controlled write checked the exact value and controlled denial produced Russian failure text (G-05). Platform clipboard read-back was not independently confirmed. |
+| AC-30 | NFR-11: optional motion and pointer safeguards | Toggle Reduce motion; test enforced reduced and coarse-pointer settings; inspect hidden-tab cancellation. | Toggle persistence, canvas/animation state and controlled preference branches passed (G-06). Actual OS preference/device and background-browser profiling: Not executed. |
+| AC-31 | NFR-11: content works without JavaScript | Block scripts and inspect projects, native menus, language links and contact fallback. | Sampled pass (G-07). Languages open at the top in this mode. |
+| AC-32 | FR-19: updated portfolio facts, roles, taxonomy and media | Inspect exact names, course records, two team projects, RIPE Atlas, icons, educational assets and learning tools. | Static and browser content passed within supplied facts (G-01/02). Building photos and DevOps identity confirmation remain pending. |
+| AC-33 | NFR-12: allowed static output and measured size | Build, inspect output and obtain transfer-size samples without publishing private evidence. | Local pass; 19 files, source size and gzip estimates recorded (G-01/08). Hosted and Lighthouse measurements: Not executed. |
+| AC-34 | FR-20: active section and reading progress | Follow direct and native anchors, inspect the active marker and progress. | Projects marker and nonzero progress observed; named sections retained on sampled locale switches (G-03/09). |
+
+Use the original privacy and assessment facts where the redesign does not supersede them. Oren's review is pending.

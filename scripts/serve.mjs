@@ -1,14 +1,13 @@
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
+import { assets, languages } from '../src/config.mjs';
 
 const root = new URL('../dist/', import.meta.url);
 const files = new Map([
   ['/', ['index.html', 'text/html']],
-  ...['en', 'kk', 'ru'].map(lang => ['/' + lang + '/', [lang + '/index.html', 'text/html']]),
-  ['/assets/style.css', ['assets/style.css', 'text/css']],
-  ['/assets/site.js', ['assets/site.js', 'text/javascript']],
-  ...['oren.webp', 'agentic-football.webp', 'kbtu.webp', 'site.webp'].map(name => ['/assets/' + name, ['assets/' + name, 'image/webp']]),
+  ...Object.keys(languages).map(lang => ['/' + lang + '/', [lang + '/index.html', 'text/html']]),
+  ...assets.map(({name, type}) => ['/assets/' + name, ['assets/' + name, type]]),
 ]);
 
 export function createPreview() {
@@ -18,7 +17,7 @@ export function createPreview() {
       response.writeHead(405, { Allow: 'GET, HEAD' }).end();
       return;
     }
-    if (['/en', '/kk', '/ru'].includes(path)) {
+    if (path !== '/' && !path.endsWith('/') && Object.hasOwn(languages, path.slice(1))) {
       response.writeHead(308, { Location: path + '/' }).end();
       return;
     }
@@ -36,7 +35,6 @@ export function createPreview() {
     }
   });
 }
-
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
   const port = Number(process.env.PORT || 4173);
   createPreview().listen(port, '127.0.0.1', () => console.log('Local preview: http://127.0.0.1:' + port + '/'));

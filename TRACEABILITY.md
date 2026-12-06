@@ -60,3 +60,7 @@ See [VERIFICATION.md](VERIFICATION.md) for actual hosted checks, evidence and li
 ## Stockroom release traceability · 2026-12-05
 
 AC-02/04: sampled hosted Projects locale switching and layouts (S-04). AC-07/24: all three public Stockroom links now point to the supplied demo, and activating the Russian link reached its landing page (S-04–05). AC-10/19: the six public HTTPS files matched the release output; this is a file comparison, not an exhaustive hosted security audit (S-01–03). AC-11/12: AI-RELEASE-01 records this separate release exchange. No teacher or participant evidence was supplied. See [VERIFICATION.md](VERIFICATION.md).
+
+## Graphite local redesign · 2026-12-06
+
+FR-16/AC-26–27: Japanese and the compact locale selector (G-01–03, G-07). FR-17/AC-28: project filters (G-04). FR-18/AC-29: copy email and fallback (G-05/G-07). FR-19/AC-32: supplied identity, project roles, taxonomy and images (G-01/G-02). FR-20/AC-34: active section and reading progress (G-03/G-09). NFR-11/AC-30–31: optional motion and plain HTML fallback (G-06/G-07). NFR-12/AC-33: static inventory and local size/transfer checks (G-01/G-08). Existing scopes and outcomes retain their original dates. See [VERIFICATION.md](VERIFICATION.md).

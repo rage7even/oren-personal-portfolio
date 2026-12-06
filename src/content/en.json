@@ -1,44 +1,49 @@
 {
+  "name": "Oren Yerkinbek",
   "meta": [
-    "Oren — Information Systems Portfolio",
-    "Meet Oren, a third-year Information Systems student at KBTU. Explore selected courses, individual projects, activities, and contact links."
+    "Oren Yerkinbek — Information Systems Portfolio",
+    "Explore Oren Yerkinbek’s backend, DevOps, data and networking projects at KBTU."
   ],
+  "nav": {
+    "about": "About",
+    "education": "Education",
+    "projects": "Projects",
+    "skills": "Skills",
+    "activities": "Achievement",
+    "interests": "Interests",
+    "contact": "Contact"
+  },
   "ui": {
     "skip": "Skip to content",
     "menu": "Menu",
     "nav": "Main navigation",
     "languages": "Choose language",
-    "sections": {
-      "about": "About",
-      "education": "Education",
-      "projects": "Projects",
-      "skills": "Skills",
-      "activities": "Activities",
-      "interests": "Interests & Goals",
-      "contact": "Contact"
-    },
     "privacy": "Privacy",
-    "individual": "Individual project",
-    "demo": "View demo",
-    "intro": "Information Systems student",
-    "browse": "Explore projects",
-    "projectNote": "Five individual projects across web development, infrastructure, databases, and machine learning.",
-    "courses": "Selected KBTU Courses",
-    "activityTitle": "Activities & Achievement",
-    "technical": "Technical interests",
-    "personal": "Outside technology",
-    "goals": "What I’m working toward",
-    "study": "Current studies",
-    "school": "Previous school",
-    "email": "Email",
+    "intro": "Information Systems · KBTU",
+    "browse": "View projects",
     "contactAction": "Get in touch",
-    "profile": "KBTU · Information Systems"
+    "demo": "View demo",
+    "copy": "Copy email",
+    "copied": "Email copied.",
+    "copyFailed": "Couldn’t copy. Use the email link or select the address.",
+    "reduce": "Reduce motion",
+    "filter": "Project categories",
+    "empty": "No projects match this category.",
+    "credits": "Asset credits",
+    "email": "Email"
   },
-  "bio": "I’m a third-year bachelor’s student at Kazakhstan-British Technical University (KBTU), interested in backend development, infrastructure, and machine learning.",
-  "education": [
-    "Information Systems, School of Information Technology and Engineering, Kazakhstan-British Technical University (KBTU).",
-    "Kalpe School, Kalpe village."
-  ],
+  "hero": "I’m a third-year Information Systems student at Kazakhstan-British Technical University. My projects span backend development, deployment automation, data analysis, and computer networks.",
+  "education": {
+    "schoolLabel": "Previous school",
+    "school": "Kalpe School",
+    "village": "Kalpe village",
+    "currentLabel": "Current university",
+    "university": "Kazakhstan-British Technical University",
+    "program": "School of Information Technology and Engineering · Bachelor’s in Information Systems",
+    "period": "2024 — Present",
+    "courses": "Selected KBTU courses",
+    "portfolio": "Software Engineering is part of my learning portfolio."
+  },
   "courses": {
     "databases": "Databases",
     "web": "Web Development",
@@ -51,58 +56,103 @@
     "completed": "Completed",
     "pending": "Final assessment pending"
   },
+  "work": {
+    "title": "Selected work",
+    "intro": "Projects and academic research, with my contribution shown for team work.",
+    "filters": {
+      "all": "All",
+      "web": "Web & APIs",
+      "infrastructure": "DevOps & databases",
+      "data": "Data & ML",
+      "networking": "Networking"
+    },
+    "roles": {
+      "individual": "Individual project",
+      "team": "Team project",
+      "research": "Academic research"
+    }
+  },
   "projects": {
     "smart-campus": {
       "title": "Smart Campus Room Availability",
-      "description": "A web project about campus room availability, with Vitest among its tools."
+      "description": "Built a campus room availability checker with React and TypeScript, and used Vitest for tests."
     },
     "stockroom": {
-      "title": "Stockroom — Inventory Management System",
-      "description": "An inventory management project using Angular and Django with SQLite."
+      "title": "Stockroom — Inventory Management",
+      "description": "Contributed to Angular–Django REST API integration and testing for inventory management, order processing, and stock reservation workflows."
     },
     "devops-cicd": {
-      "title": "DevOps CI/CD Project",
-      "description": "A project focused on CI/CD with GitLab, Docker, Linux, and PostgreSQL."
+      "title": "API CI/CD and Blue-Green Deployment",
+      "description": "Containerized a FastAPI application with Docker Compose and configured GitLab CI/CD for blue-green deployment, readiness checks, and manual rollback."
     },
     "sql-migrations": {
       "title": "Database SQL and Migrations",
-      "description": "A PostgreSQL project focused on SQL and database migrations with Flyway, PgBouncer, and Docker."
+      "description": "Worked with SQL and PostgreSQL migrations using Flyway, PgBouncer, and Docker."
     },
     "bank-marketing": {
       "title": "Bank Marketing Classification",
-      "description": "A Python project exploring classification and data analysis in bank marketing."
+      "description": "Led exploratory analysis and preprocessing of 45,211 UCI records, created six visualizations, and prepared features for comparison of three classifiers."
+    },
+    "ripe-atlas": {
+      "title": "Kazakhstan Network Latency Analysis — RIPE Atlas",
+      "description": "Analyzed latency across three networks in Kazakhstan, visualized round-trip times, and investigated routing with traceroute."
     }
   },
-  "achievement": "Third place as part of a team in Agentic Football Cup at Halyk OIY Tech 2026.",
-  "activities": [
-    "Hackathon participation",
-    "Independent learning",
-    "Practical individual IT projects"
-  ],
-  "interests": [
-    "Software engineering",
-    "Backend development",
-    "DevOps",
-    "Machine learning",
-    "Programming",
-    "Space",
-    "Science",
-    "Video games",
-    "Anime",
-    "Music",
-    "Travel"
-  ],
-  "goalText": "I want to build skills in software engineering, backend development, DevOps, data engineering, databases, cloud infrastructure, and machine learning, and gain internship experience.",
-  "contact": "Find me on GitHub, GitLab, or LinkedIn, or get in touch by email.",
-  "privacy": "This site has no accounts, contact forms, or site analytics. The hosting provider may process connection information when you visit. External sites and email services have their own privacy practices.",
   "skills": {
-    "title": "Skills & Technologies",
-    "note": "Tools named in my projects and developer profiles.",
+    "title": "Skills & technologies",
+    "intro": "Tools I’ve used in project or academic work. Current learning is listed separately.",
     "groups": {
-      "web": "Web development",
-      "infrastructure": "Infrastructure & version control",
-      "data": "Data & databases"
-    }
+      "programming": "Programming",
+      "web": "Web development & APIs",
+      "infrastructure": "DevOps & infrastructure",
+      "databases": "Databases",
+      "data": "Data analysis & machine learning",
+      "networking": "Networking & research",
+      "learning": "Currently learning"
+    },
+    "extra": {
+      "eda": "Exploratory data analysis",
+      "rtt": "RTT analysis"
+    },
+    "spoken": "Spoken languages · self-assessed",
+    "levels": [
+      "Kazakh — native",
+      "Russian — B2",
+      "English — B1"
+    ]
   },
-  "learningPortfolio": "Software Engineering is part of my learning portfolio."
+  "activity": {
+    "title": "Agentic Football Cup",
+    "result": "Our team placed third at Agentic Football Cup during Halyk OIY Tech 2026.",
+    "note": "I also participate in hackathons and work on independent IT projects."
+  },
+  "interests": {
+    "technical": "Technical interests",
+    "other": "Outside technology",
+    "future": "Future plans",
+    "topics": [
+      "Software engineering",
+      "Backend development",
+      "DevOps",
+      "Machine learning",
+      "Programming"
+    ],
+    "hobbies": [
+      "Space",
+      "Science",
+      "Video games",
+      "Anime",
+      "Music",
+      "Travel"
+    ],
+    "goal": "I want to strengthen my skills in software engineering, backend development, DevOps, data engineering, databases, cloud infrastructure, and machine learning, and gain internship experience."
+  },
+  "contact": "For internship opportunities or questions about my projects, use email or one of my professional profiles.",
+  "privacy": "This site has no accounts, contact forms, or site analytics. It saves only your optional motion preference in this browser; it does not save a language preference. Copy email writes the public address to your clipboard only when requested. The hosting provider may process connection information. External sites and email services have their own privacy practices.",
+  "alt": {
+    "portrait": "Portrait of Oren Yerkinbek",
+    "award": "Team at the Agentic Football Cup award ceremony",
+    "kbtu": "KBTU logo",
+    "schoolEmblem": "School of Information Technology and Engineering emblem"
+  }
 }

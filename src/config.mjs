@@ -1,25 +1,33 @@
 export const defaultLanguage = 'en';
-export const languages = { en: 'English', kk: 'Қазақша', ru: 'Русский' };
+export const languages = { en: 'English', kk: 'Қазақша', ru: 'Русский', ja: '日本語' };
 export const sections = ['about', 'education', 'projects', 'skills', 'activities', 'interests', 'contact'];
 export const contacts = {
-  GitHub: 'https://github.com/rage7even',
-  GitLab: 'https://gitlab.com/rage7even',
-  LinkedIn: 'https://www.linkedin.com/in/oren-yerkinbek-78a90a435/',
-  email: 'mailto:erkinbekoren@gmail.com',
+  GitHub: 'https://github.com/rage7even', GitLab: 'https://gitlab.com/rage7even',
+  LinkedIn: 'https://www.linkedin.com/in/oren-yerkinbek-78a90a435/', email: 'mailto:erkinbekoren@gmail.com',
 };
+export const categories = ['web', 'infrastructure', 'data', 'networking'];
 export const projects = [
-  { id: 'smart-campus', stack: ['React', 'TypeScript', 'Vite', 'Vitest'], demo: 'https://smart-campus-room-av-6i35.bolt.host' },
-  { id: 'stockroom', stack: ['Angular', 'Django', 'Python', 'SQLite'], demo: 'https://stockroom-3494.onrender.com/' },
-  { id: 'devops-cicd', stack: ['Docker', 'GitLab CI/CD', 'PostgreSQL', 'Linux'] },
-  { id: 'sql-migrations', stack: ['PostgreSQL', 'SQL', 'Flyway', 'PgBouncer', 'Docker'] },
-  { id: 'bank-marketing', stack: ['Python'] },
+  { id: 'smart-campus', category: 'web', role: 'individual', stack: ['React', 'TypeScript', 'Vite', 'Vitest'], demo: 'https://smart-campus-room-av-6i35.bolt.host' },
+  { id: 'stockroom', category: 'web', role: 'team', stack: ['Angular', 'Django', 'REST APIs', 'Python', 'SQLite'], demo: 'https://stockroom-3494.onrender.com/' },
+  { id: 'devops-cicd', category: 'infrastructure', stack: ['FastAPI', 'Docker Compose', 'GitLab CI/CD'] },
+  { id: 'sql-migrations', category: 'infrastructure', role: 'individual', stack: ['PostgreSQL', 'SQL', 'Flyway', 'PgBouncer', 'Docker'] },
+  { id: 'bank-marketing', category: 'data', role: 'team', stack: ['Python', 'pandas', 'scikit-learn'] },
+  { id: 'ripe-atlas', category: 'networking', role: 'research', stack: ['RIPE Atlas', 'traceroute'], extraSkill: 'rtt' },
 ];
 export const skillGroups = {
-  web: ['React', 'TypeScript', 'Vite', 'Vitest', 'Angular', 'Django'],
-  infrastructure: ['Docker', 'Linux', 'Git', 'GitHub', 'GitLab', 'GitLab CI/CD'],
-  data: ['Python', 'PostgreSQL', 'SQLite', 'SQL', 'Flyway', 'PgBouncer'],
+  programming: { icon: 'terminal', tools: ['Python', 'Java', 'Bash', 'SQL'] },
+  web: { icon: 'braces', tools: ['REST APIs', 'Django', 'Angular', 'FastAPI', 'React', 'TypeScript', 'Vite', 'Vitest'] },
+  infrastructure: { icon: 'server', tools: ['Linux', 'Docker', 'Docker Compose', 'Git', 'GitLab CI/CD', 'systemd'] },
+  databases: { icon: 'database', tools: ['PostgreSQL', 'SQLite', 'Flyway', 'PgBouncer'] },
+  data: { icon: 'chart-no-axes-combined', tools: ['pandas', 'NumPy', 'scikit-learn', 'Jupyter Notebook'], extras: ['eda'] },
+  networking: { icon: 'network', tools: ['Packet Tracer', 'traceroute', 'RIPE Atlas'], extras: ['rtt'] },
+  learning: { icon: 'sprout', tools: ['Terraform', 'Ansible'] },
 };
-export const courses = {
-  databases: null, web: null, ml: null,
-  networks: 'completed', devops: 'pending', cybersecurity: 'pending',
-};
+export const courses = { databases: null, web: null, ml: null, networks: 'completed', devops: 'pending', cybersecurity: 'pending' };
+export const assets = [
+  { name: 'style.css', type: 'text/css', dir: '' },
+  { name: 'site.js', type: 'text/javascript', dir: '' },
+  ...['oren.webp', 'agentic-football.webp', 'kbtu.webp', 'site.webp'].map(name => ({ name, type: 'image/webp', dir: 'images/' })),
+  ...Object.values(skillGroups).map(({ icon }) => ({ name: icon + '.svg', type: 'image/svg+xml', dir: 'icons/' })),
+  { name: 'lucide-license.txt', type: 'text/plain', dir: 'icons/' },
+];
