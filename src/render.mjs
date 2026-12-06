@@ -59,6 +59,7 @@ export function renderPage(locale, copy) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#151318">
+<script>try { const theme = localStorage.getItem("oren-portfolio.theme"); if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme; if (theme === "light") document.querySelector('meta[name="theme-color"]').content = "#faf5eb"; } catch { /* Storage is optional. */ }</script>
 <title>${escape(copy.meta[0])}</title>
 <meta name="description" content="${escape(copy.meta[1])}">
 ${alternates}
@@ -76,6 +77,7 @@ ${alternates}
       <summary>${escape(ui.menu)}</summary>
       <nav aria-label="${escape(ui.nav)}">${sectionLinks}</nav>
     </details>
+    <button class="theme-switch" type="button" hidden aria-label="${escape(ui.lightTheme)}" aria-pressed="false"><span aria-hidden="true">${escape(ui.dark)}</span><span aria-hidden="true">${escape(ui.light)}</span></button>
     <details class="language-menu" name="header-disclosures">
       <summary><span class="sr-only">${escape(ui.languages)}: </span><span lang="${locale}">${escape(languages[locale])}</span><span class="chevron" aria-hidden="true"></span></summary>
       <nav aria-label="${escape(ui.languages)}">${localeLinks}</nav>

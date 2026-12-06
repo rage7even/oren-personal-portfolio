@@ -1,4 +1,19 @@
 const root = document.documentElement;
+const themeSwitch = document.querySelector('.theme-switch');
+const themeColor = document.querySelector('meta[name="theme-color"]');
+function syncTheme() {
+  const light = root.dataset.theme === 'light';
+  themeSwitch.setAttribute('aria-pressed', String(light));
+  themeColor.content = light ? '#faf5eb' : '#151318';
+}
+syncTheme();
+themeSwitch.hidden = false;
+themeSwitch.addEventListener('click', () => {
+  root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+  try { localStorage.setItem('oren-portfolio.theme', root.dataset.theme); } catch { /* Storage is optional. */ }
+  syncTheme();
+  updateSceneAccent();
+});
 const header = document.querySelector('.site-header');
 const progress = document.querySelector('.progress');
 const disclosures = [...header.querySelectorAll('details')];
@@ -22,6 +37,8 @@ function updateNavigation() {
   const current = preferredSection ?? scrolledSection ?? sections[0];
   if (current === shownSection) return;
   shownSection = current;
+  root.dataset.activeSection = current.id;
+  updateSceneAccent();
   const hash = '#' + current.id;
   for (const link of localeLinks) link.href = '/' + link.dataset.locale + '/' + hash;
   for (const link of sectionLinks) {
@@ -144,6 +161,13 @@ let edges = [];
 let pointer = null;
 let litCard = null;
 let reduceMotion;
+let sceneColor = [175, 132, 238];
+let targetColor = sceneColor;
+
+function updateSceneAccent() {
+  targetColor = getComputedStyle(root).getPropertyValue('--scene-color').trim().split(/\s+/).map(Number);
+  queueScene();
+}
 
 function clearCard() {
   if (!litCard) return;
@@ -186,7 +210,9 @@ function drawScene() {
   sceneFrame = 0;
   if (!animatedPointer()) return;
   context.clearRect(0, 0, sceneWidth, sceneHeight);
-  let settling = false;
+  sceneColor = sceneColor.map((channel, i) => channel + (targetColor[i] - channel) * .21);
+  let settling = sceneColor.some((channel, i) => Math.abs(channel - targetColor[i]) > .5);
+  const rgb = sceneColor.map(Math.round).join(',');
   for (const p of points) {
     const dx = pointer ? p.x - pointer.x : 0;
     const dy = pointer ? p.y - pointer.y : 0;
@@ -201,14 +227,14 @@ function drawScene() {
   }
   for (const [from, to] of edges) {
     const a = points[from], b = points[to];
-    context.strokeStyle = 'rgba(175,132,238,' + (.14 + Math.max(a.glow, b.glow) * .22) + ')';
+    context.strokeStyle = 'rgba(' + rgb + ',' + (.14 + Math.max(a.glow, b.glow) * .22) + ')';
     context.beginPath();
     context.moveTo(a.x + a.dx, a.y + a.dy);
     context.lineTo(b.x + b.dx, b.y + b.dy);
     context.stroke();
   }
   for (const p of points) {
-    context.fillStyle = 'rgba(207,170,251,' + (.29 + p.glow * .52) + ')';
+    context.fillStyle = 'rgba(' + rgb + ',' + (.29 + p.glow * .52) + ')';
     context.beginPath();
     context.arc(p.x + p.dx, p.y + p.dy, 1.15 + p.glow * 1.2, 0, Math.PI * 2);
     context.fill();
@@ -265,6 +291,7 @@ document.documentElement.addEventListener('pointerleave', () => {
   clearCard();
   queueScene();
 }, { passive: true });
+updateSceneAccent();
 syncMotion();
 
 if ('IntersectionObserver' in window) {

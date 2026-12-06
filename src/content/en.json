@@ -30,7 +30,10 @@
     "filter": "Project categories",
     "empty": "No projects match this category.",
     "credits": "Asset credits",
-    "email": "Email"
+    "email": "Email",
+    "dark": "Dark",
+    "light": "Light",
+    "lightTheme": "Light theme"
   },
   "hero": "I’m a third-year Information Systems student at Kazakhstan-British Technical University. My projects span backend development, deployment automation, data analysis, and computer networks.",
   "education": {
@@ -152,7 +155,7 @@
     "goal": "I want to strengthen my skills in software engineering, backend development, DevOps, data engineering, databases, cloud infrastructure, and machine learning, and gain internship experience."
   },
   "contact": "For internship opportunities or questions about my projects, use email or one of my professional profiles.",
-  "privacy": "This site has no accounts, contact forms, or site analytics. It saves only your optional motion preference in this browser; it does not save a language preference. Copy email writes the public address to your clipboard only when requested. The hosting provider may process connection information. External sites and email services have their own privacy practices.",
+  "privacy": "This site has no accounts, contact forms, or site analytics. It stores your chosen theme and optional reduced-motion preference locally in this browser. It does not store a language preference. Copy email writes the public address to your clipboard only when requested. The hosting provider may process connection information. External sites and email services have their own privacy practices.",
   "alt": {
     "portrait": "Portrait of Oren Yerkinbek",
     "award": "Team at the Agentic Football Cup award ceremony",
