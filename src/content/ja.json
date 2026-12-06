@@ -37,6 +37,10 @@
     "schoolLabel": "以前の学校",
     "school": "カルペ校（Kalpe School）",
     "village": "カルペ村",
+    "dostyqLabel": "11年生・タルディコルガン",
+    "dostyq": "ドスティク校（Dostyq School）",
+    "dostyqIntro": "最終学年はこの私立校に通い、カザフスタンの統一国家試験（UNT）に向けて勉強しました。",
+    "kalpeCaption": "校舎のイラスト",
     "currentLabel": "在籍大学",
     "university": "カザフスタン・英国工科大学（KBTU）",
     "program": "情報技術・工学部 · 情報システム専攻（学士課程）",
@@ -152,6 +156,9 @@
   "alt": {
     "portrait": "Oren Yerkinbekのポートレート",
     "award": "Agentic Football Cupの授賞式に参加したチーム",
+    "kalpeSchool": "カルペ校の校舎のイラスト",
+    "dostyqSchool": "タルディコルガンにあるドスティク校の入口",
+    "kbtuCampus": "夕暮れにライトアップされたKBTUの本館",
     "kbtu": "KBTUのロゴ",
     "schoolEmblem": "情報技術・工学部のエンブレム"
   }

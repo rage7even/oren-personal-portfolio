@@ -37,6 +37,10 @@
     "schoolLabel": "Previous school",
     "school": "Kalpe School",
     "village": "Kalpe village",
+    "dostyqLabel": "Grade 11 · Taldykorgan",
+    "dostyq": "Dostyq School",
+    "dostyqIntro": "I attended this private school and prepared for the Unified National Testing (UNT) during my final year.",
+    "kalpeCaption": "School illustration",
     "currentLabel": "Current university",
     "university": "Kazakhstan-British Technical University",
     "program": "School of Information Technology and Engineering · Bachelor’s in Information Systems",
@@ -152,6 +156,9 @@
   "alt": {
     "portrait": "Portrait of Oren Yerkinbek",
     "award": "Team at the Agentic Football Cup award ceremony",
+    "kalpeSchool": "Illustration of the Kalpe School building",
+    "dostyqSchool": "Entrance to Dostyq School in Taldykorgan",
+    "kbtuCampus": "KBTU main building illuminated at dusk",
     "kbtu": "KBTU logo",
     "schoolEmblem": "School of Information Technology and Engineering emblem"
   }

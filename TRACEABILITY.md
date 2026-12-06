@@ -64,3 +64,9 @@ AC-02/04: sampled hosted Projects locale switching and layouts (S-04). AC-07/24:
 ## Graphite local redesign · 2026-12-06
 
 FR-16/AC-26–27: Japanese and the compact locale selector (G-01–03, G-07). FR-17/AC-28: project filters (G-04). FR-18/AC-29: copy email and fallback (G-05/G-07). FR-19/AC-32: supplied identity, project roles, taxonomy and images (G-01/G-02). FR-20/AC-34: active section and reading progress (G-03/G-09). NFR-11/AC-30–31: optional motion and plain HTML fallback (G-06/G-07). NFR-12/AC-33: static inventory and local size/transfer checks (G-01/G-08). Existing scopes and outcomes retain their original dates. See [VERIFICATION.md](VERIFICATION.md).
+
+## Education photo update — December 6, 2026
+
+- FR-01 / AC-01: added the owner-confirmed Dostyq School stage, Grade 11 and UNT preparation. The existing Kalpe and current KBTU entries remain in chronological order.
+- FR-02, FR-09 / AC-03, AC-10, AC-23: added three supplied building images, localized alt text and a localized illustration label for Kalpe. The asset credits document provenance limits. Local route and output checks include the three image files.
+- NFR-01 / AC-04: inspected the three-card layout at a desktop viewport of 1440 × 1000 and a narrow viewport of 390 × 844 in the in-app browser. The monitored views had no horizontal overflow. The narrow check used an emulated viewport.

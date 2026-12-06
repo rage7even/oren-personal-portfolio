@@ -62,13 +62,77 @@ summary::-webkit-details-marker{display:none}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:.92rem}
 .hover-card{position:relative;isolation:isolate;min-width:0;transform:perspective(850px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg))}
 .hover-card::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:radial-gradient(ellipse at var(--light-x,50%) var(--light-y,50%),#b997fb29,transparent 67%);opacity:var(--light,0);pointer-events:none}
-.education-grid{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:.85rem;margin-top:1.45rem}
-.education-grid article{padding:clamp(1.15rem,3vw,2.2rem);display:grid;align-content:end;gap:.4rem;min-height:13rem}
-.school{background:repeating-linear-gradient(135deg,transparent 0 20px,#f0be810a 20px 21px) top right / 8rem 6rem no-repeat,var(--surface)}
-.university{background:linear-gradient(130deg,#292032,var(--surface))}
+.education-grid {
+  display: grid;
+  grid-template-columns: minmax(0, .87fr) minmax(0, 1.13fr);
+  gap: .85rem;
+  margin-top: 1.45rem;
+}
+.education-grid article { min-width: 0; overflow: hidden; }
+.education-grid .school {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+}
+.education-grid .university {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  display: grid;
+  grid-template-rows: minmax(14rem, 1fr) auto;
+  background: linear-gradient(130deg, #292032, var(--surface));
+}
+.education-photo {
+  position: relative;
+  background: var(--raised);
+  min-height: 10.5rem;
+}
+.education-photo img {
+  position: absolute;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.dostyq .education-photo img { object-position: center 47%; }
+.university .education-photo img { object-position: center 36%; }
+.education-photo figcaption {
+  position: absolute;
+  inset: auto auto .45rem .45rem;
+  max-width: calc(100% - .9rem);
+  padding: .1rem .4rem;
+  color: var(--text);
+  background: #19151e;
+  border-radius: .24rem;
+  font-size: .71rem;
+}
+.education-copy {
+  display: grid;
+  align-content: center;
+  gap: .5rem;
+  min-width: 0;
+  padding: clamp(1rem, 2.4vw, 1.7rem);
+}
 .education-grid p:not(.eyebrow),.course-area p{color:var(--soft)}
-.institution-marks{display:flex;align-items:center;justify-self:start;flex-wrap:wrap;gap:.4rem;margin-bottom:.6rem}
-.institution-marks img{display:block;width:auto;height:2.8rem;padding:.18rem;background:white;border-radius:.33rem;object-fit:contain}
+.institution-marks {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .55rem;
+  margin-top: .4rem;
+}
+.institution-marks img {
+  display: block;
+  width: auto;
+  height: 3.1rem;
+  padding: .2rem;
+  background: white;
+  border: 1px solid #7b6791;
+  border-radius: .4rem;
+  object-fit: contain;
+}
+.institution-marks .faculty-mark {
+  padding: .35rem .55rem;
+  background: #070707;
+}
 .course-area{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:1rem 2rem;margin-top:.85rem;padding:clamp(1.1rem,3vw,1.9rem)}
 .course-area p{margin-top:.48rem}
 .courses{margin:0;padding:0;list-style:none}
@@ -139,6 +203,14 @@ summary::-webkit-details-marker{display:none}
   .project[data-project="ripe-atlas"] .tags{grid-column:2}
 }
 @media (max-width:51rem){
+  .education-grid .school { grid-template-columns: minmax(0, 1fr); }
+  .education-grid .university {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    grid-template-rows: auto;
+  }
+  .education-grid .education-photo { min-height: 0; aspect-ratio: 16 / 9; }
+  .education-grid .university .education-photo { aspect-ratio: 16 / 8; }
   .hero-grid{grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr);gap:1.4rem}
   .project-grid,.skill-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .project,.project:nth-child(-n+2){grid-column:auto}
@@ -152,11 +224,11 @@ summary::-webkit-details-marker{display:none}
   .hero-grid,.education-grid,.course-area,.achievement-grid,.interest-grid,.contact-grid,.footer-grid{grid-template-columns:minmax(0,1fr)}
   .portrait{width:min(100% - .75rem,22rem);margin-inline:auto}
   .portrait-frame{aspect-ratio:5 / 5.5}
-  .education-grid article{min-height:unset}
   .award-photo img{height:auto;max-height:none}
   .future{grid-column:auto}
 }
 @media (max-width:31rem){
+  .education-grid .university .education-photo { aspect-ratio: 16 / 10; }
   h2{font-size:clamp(1.85rem,8.2vw,2.35rem)}
   .project-grid,.skill-grid{grid-template-columns:minmax(0,1fr)}
   .hero h1{font-size:clamp(2.8rem,11.3vw,3.68rem)}

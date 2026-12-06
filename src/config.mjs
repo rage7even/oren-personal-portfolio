@@ -27,7 +27,10 @@ export const courses = { databases: null, web: null, ml: null, networks: 'comple
 export const assets = [
   { name: 'style.css', type: 'text/css', dir: '' },
   { name: 'site.js', type: 'text/javascript', dir: '' },
-  ...['oren.webp', 'agentic-football.webp', 'kbtu.webp', 'site.webp'].map(name => ({ name, type: 'image/webp', dir: 'images/' })),
+  ...[
+    'oren.webp', 'agentic-football.webp', 'kbtu.webp', 'site.webp',
+    'kalpe-school.webp', 'dostyq-school.webp', 'kbtu-campus.webp',
+  ].map(name => ({ name, type: 'image/webp', dir: 'images/' })),
   ...Object.values(skillGroups).map(({ icon }) => ({ name: icon + '.svg', type: 'image/svg+xml', dir: 'icons/' })),
   { name: 'lucide-license.txt', type: 'text/plain', dir: 'icons/' },
 ];

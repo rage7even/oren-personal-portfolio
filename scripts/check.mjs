@@ -78,7 +78,13 @@ try {
     for (const contact of Object.values(contacts)) assert.ok(html.includes('href="' + contact + '"'));
     for (const {demo} of projects) if (demo) assert.ok(html.includes('href="' + demo + '"'));
     assert.doesNotMatch(html, /<(iframe|form)\b/);
-    assert.equal((html.match(/<img\b/g) ?? []).length, 4);
+    const education = html.match(/<section id="education"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+    assert.ok(education);
+    for (const [file, key] of [['kalpe-school', 'kalpeSchool'], ['dostyq-school', 'dostyqSchool'], ['kbtu-campus', 'kbtuCampus']]) {
+      assert.ok(education.includes('/assets/' + file + '.webp'), file);
+      assert.ok(education.includes('alt="' + copies[code].alt[key] + '"'), key);
+    }
+    assert.ok(education.includes(copies[code].education.dostyqLabel), 'Dostyq grade and location');
     for (const {name: photo, type} of assets) if (type === 'image/webp') assert.ok(html.includes('/assets/' + photo));
   }
   for (const {name, type} of assets) {

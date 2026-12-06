@@ -105,17 +105,37 @@ ${alternates}
     <div class="wrap">
       <h2 id="education-title" class="reveal">${label('education')}</h2>
       <div class="education-grid">
-        <article class="panel school hover-card reveal">
-          <p class="eyebrow">${escape(ed.schoolLabel)}</p>
-          <h3>${escape(ed.school)}</h3><p>${escape(ed.village)}</p>
-        </article>
-        <article class="panel university hover-card reveal">
-          <div class="institution-marks">
-            <img src="/assets/kbtu.webp" width="600" height="600" alt="${escape(alt.kbtu)}" loading="lazy" decoding="async">
-            <img src="/assets/site.webp" width="600" height="365" alt="${escape(alt.schoolEmblem)}" loading="lazy" decoding="async">
+        <article class="panel school kalpe reveal">
+          <figure class="education-photo">
+            <img src="/assets/kalpe-school.webp" width="960" height="612" alt="${escape(alt.kalpeSchool)}" loading="lazy" decoding="async">
+            <figcaption>${escape(ed.kalpeCaption)}</figcaption>
+          </figure>
+          <div class="education-copy">
+            <p class="eyebrow">${escape(ed.schoolLabel)}</p>
+            <h3>${escape(ed.school)}</h3><p>${escape(ed.village)}</p>
           </div>
-          <p class="eyebrow">${escape(ed.currentLabel)} · ${escape(ed.period)}</p>
-          <h3>${escape(ed.university)}</h3><p>${escape(ed.program)}</p>
+        </article>
+        <article class="panel school dostyq reveal">
+          <figure class="education-photo">
+            <img src="/assets/dostyq-school.webp" width="375" height="500" alt="${escape(alt.dostyqSchool)}" loading="lazy" decoding="async">
+          </figure>
+          <div class="education-copy">
+            <p class="eyebrow">${escape(ed.dostyqLabel)}</p>
+            <h3>${escape(ed.dostyq)}</h3><p>${escape(ed.dostyqIntro)}</p>
+          </div>
+        </article>
+        <article class="panel university reveal">
+          <figure class="education-photo">
+            <img src="/assets/kbtu-campus.webp" width="1200" height="773" alt="${escape(alt.kbtuCampus)}" loading="lazy" decoding="async">
+          </figure>
+          <div class="education-copy">
+            <p class="eyebrow">${escape(ed.currentLabel)} · ${escape(ed.period)}</p>
+            <h3>${escape(ed.university)}</h3><p>${escape(ed.program)}</p>
+            <div class="institution-marks">
+              <img src="/assets/kbtu.webp" width="600" height="600" alt="${escape(alt.kbtu)}" loading="lazy" decoding="async">
+              <img class="faculty-mark" src="/assets/site.webp" width="600" height="365" alt="${escape(alt.schoolEmblem)}" loading="lazy" decoding="async">
+            </div>
+          </div>
         </article>
       </div>
       <div class="course-area panel reveal">
