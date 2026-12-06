@@ -185,13 +185,21 @@ summary::-webkit-details-marker{display:none}
 .language-mark{display:grid;place-items:center;flex:none;width:2.1rem;height:2.1rem;border:1px solid var(--line);border-radius:.32rem;color:var(--teal);font-size:.74rem;font-weight:750;letter-spacing:.05em}
 .language-detail{display:grid;gap:.1rem}
 .language-detail span{font-size:.83rem}
-.achievement-grid{display:grid;grid-template-columns:minmax(0,1.03fr) minmax(0,.97fr);align-items:center;overflow:hidden;background:linear-gradient(130deg,var(--surface),var(--warm-surface))}
-.award-photo{min-width:0;align-self:stretch;background:var(--raised)}
-.award-photo img{width:100%;height:100%;max-height:28rem;display:block;object-fit:cover}
-.award-copy{padding:clamp(1.2rem,4vw,3rem)}
-.award-copy h2{font-size:clamp(1.9rem,4.3vw,3.6rem);margin:.35rem 0 .65rem}
-.award-copy p:last-child{color:var(--soft);margin-top:.65rem}
+.achievement-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.85rem;margin-top:1.3rem}
+.award-card{overflow:hidden;background:linear-gradient(130deg,var(--surface),var(--warm-surface))}
+.award-photo{background:var(--raised)}
+.award-photo img{width:100%;height:auto;display:block}
+.award-copy,.certificate-card{padding:clamp(1rem,2.7vw,2rem)}
+.award-copy h3,.certificate-card h3{font-size:clamp(1.3rem,2.6vw,2rem);margin:0 0 .55rem;overflow-wrap:anywhere}
+.award-copy p:last-child,.certificate-summary{color:var(--soft);margin-top:.65rem}
 .award-result{font-size:1.08rem;font-weight:650}
+.certificate-mark{display:grid;place-items:center;width:7rem;max-width:100%;height:4.75rem;margin-bottom:1rem;border-radius:.55rem;background:#102a59}
+.certificate-mark img{display:block;width:5.625rem;height:auto;max-width:100%;background:#f6f8ff;border-radius:.25rem}
+.certificate-details{display:grid;gap:.4rem;margin:.8rem 0 0}
+.certificate-details div{display:grid;grid-template-columns:minmax(5rem,auto) minmax(0,1fr);gap:.55rem;align-items:baseline}
+.certificate-details dt{color:var(--soft);font-size:.82rem}
+.certificate-details dd{margin:0;overflow-wrap:anywhere}
+.certificate-link{margin-top:1rem;max-width:100%}
 .interest-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem;margin-top:1.4rem}
 .interest-grid>div{padding:1.2rem;min-width:0}
 .interest-grid h3{margin-bottom:.62rem}
@@ -246,7 +254,6 @@ summary::-webkit-details-marker{display:none}
   .hero-grid,.education-grid,.course-area,.achievement-grid,.interest-grid,.contact-grid,.footer-grid{grid-template-columns:minmax(0,1fr)}
   .portrait{width:min(100% - .75rem,22rem);margin-inline:auto}
   .portrait-frame{aspect-ratio:5 / 5.5}
-  .award-photo img{height:auto;max-height:none}
   .future{grid-column:auto}
 }
 @media (max-width:31rem){

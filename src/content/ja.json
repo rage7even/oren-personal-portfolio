@@ -9,7 +9,7 @@
     "education": "学歴",
     "projects": "プロジェクト",
     "skills": "スキル",
-    "activities": "受賞",
+    "activities": "実績",
     "interests": "関心分野",
     "contact": "連絡先"
   },
@@ -131,7 +131,14 @@
   "activity": {
     "title": "Agentic Football Cup",
     "result": "Halyk OIY Tech 2026のAgentic Football Cupで、所属チームが3位に入賞しました。",
-    "note": "ハッカソンにも参加し、個人のITプロジェクトにも取り組んでいます。"
+    "note": "ハッカソンにも参加し、個人のITプロジェクトにも取り組んでいます。",
+    "certificate": {
+      "recipient": "受領者",
+      "issuer": "発行元",
+      "issued": "発行日",
+      "summary": "Pythonの基礎、データ構造、アルゴリズム、データ処理と可視化の基礎を学ぶコースです。",
+      "view": "修了証を見る"
+    }
   },
   "interests": {
     "technical": "技術分野の関心",

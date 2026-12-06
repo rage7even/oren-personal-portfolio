@@ -1,4 +1,4 @@
-import { categories, contacts, courses, languages, projects, sections, skillGroups, spokenLanguageCodes, technologyMarks } from './config.mjs';
+import { categories, certificate, contacts, courses, languages, projects, sections, skillGroups, spokenLanguageCodes, technologyMarks } from './config.mjs';
 
 const escape = value => String(value).replace(/[&<>"']/g, char =>
   ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
@@ -37,6 +37,8 @@ export function renderPage(locale, copy) {
       code.toUpperCase() + '</span><span class="language-detail"><strong>' + escape(name) +
       '</strong><span>' + escape(level) + '</span></span></li>';
   }).join('');
+  const certificateDate = new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeZone: 'UTC' })
+    .format(new Date(certificate.issued));
   const label = id => escape(copy.nav[id]);
   const sectionLinks = sections.map(id => '<a href="#' + id + '">' + label(id) + '</a>').join('');
   const localeLinks = Object.entries(languages).map(([code, name]) =>
@@ -180,13 +182,28 @@ ${alternates}
     </div>
   </section>
   <section id="activities" class="band" data-section tabindex="-1" aria-labelledby="achievement-title">
-    <div class="wrap achievement-grid panel reveal">
-      <figure class="award-photo"><img src="/assets/agentic-football.webp" width="1400" height="934" loading="lazy" decoding="async" alt="${escape(alt.award)}"></figure>
-      <div class="award-copy">
-        <p class="eyebrow">${label('activities')}</p>
-        <h2 id="achievement-title">${escape(activity.title)}</h2>
-        <p class="award-result">${escape(activity.result)}</p>
-        <p>${escape(activity.note)}</p>
+    <div class="wrap">
+      <h2 id="achievement-title" class="reveal">${label('activities')}</h2>
+      <div class="achievement-grid">
+        <article class="panel reveal award-card" aria-labelledby="award-title">
+          <figure class="award-photo"><img src="/assets/agentic-football.webp" width="1400" height="934" loading="lazy" decoding="async" alt="${escape(alt.award)}"></figure>
+          <div class="award-copy">
+            <h3 id="award-title">${escape(activity.title)}</h3>
+            <p class="award-result">${escape(activity.result)}</p>
+            <p>${escape(activity.note)}</p>
+          </div>
+        </article>
+        <article class="panel reveal certificate-card" aria-labelledby="certificate-title">
+          <div class="certificate-mark"><img src="/assets/samsung-innovation-campus.svg" width="90" height="60" alt="" loading="lazy" decoding="async"></div>
+          <h3 id="certificate-title" lang="en">${escape(certificate.title)}</h3>
+          <dl class="certificate-details">
+            <div><dt>${escape(activity.certificate.recipient)}</dt><dd lang="en">${escape(certificate.recipient)}</dd></div>
+            <div><dt>${escape(activity.certificate.issuer)}</dt><dd lang="en">${escape(certificate.issuer)}</dd></div>
+            <div><dt>${escape(activity.certificate.issued)}</dt><dd><time datetime="${certificate.issued}">${escape(certificateDate)}</time></dd></div>
+          </dl>
+          <p class="certificate-summary">${escape(activity.certificate.summary)}</p>
+          <a class="button certificate-link" href="${escape(certificate.url)}">${escape(activity.certificate.view)} <span aria-hidden="true">↗</span></a>
+        </article>
       </div>
     </div>
   </section>

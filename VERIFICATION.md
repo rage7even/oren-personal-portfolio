@@ -105,3 +105,15 @@ Evidence: AI-STACK-01. The tested files were committed locally after verificatio
 | T-03 | Same browser, English desktop and Kazakh narrow | All 18 logos loaded in the visible English desktop grid in each theme. Captured matched `tech-stack-dark.jpg` and `tech-stack-light.jpg`. The narrow Kazakh capture `spoken-languages-narrow.jpg` shows all three cards below the sticky header. |
 
 Physical-device, other-browser, participant, hosted, and native-speaker checks were not executed.
+
+## Samsung Innovation Campus certificate · local verification · 2026-12-06
+
+Evidence exchange: AI-CERT-01. The Achievements changes were verified locally before commit.
+
+| ID | Environment and check | Observed result |
+|---|---|---|
+| C-01 | Windows in-app Chromium, read-only visit to the [issuer page](https://certificates.samsung-campus.kz/60a25176-e647-4492-b74b-4620499d7485#acc.nhf71Qwk) | The page loaded and displayed the official title, Oren Yerkinbek, Samsung Electronics Central Eurasia, June 18, 2026, and the course learning objectives. No sign-in or credential-verification action was taken. |
+| C-02 | Windows PowerShell, `npm.cmd run check` | Passed the local build and syntax check, five routes, locale parity, the certificate details and destination, the competition placement and photo markup, asset serving, and the private output guard. |
+| C-03 | Windows in-app Chromium, 1440 × 980 and 320 × 720 viewport overrides | All four locales in both themes showed their date and action formats. The cards were alongside each other on desktop and stacked at 320 px. No measured document or certificate-card horizontal overflow in any of the 16 views. After adjusting the logo backing, inspected English desktop and checked the logo at 320 px in Kazakh in both themes. Saved `achievements-dark.jpg` and `achievements-light.jpg`, with both achievements visible. |
+
+Physical-device, external-participant, and deployed portfolio checks were not executed for this change.

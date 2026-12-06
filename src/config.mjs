@@ -31,6 +31,13 @@ export const technologyMarks = {
   Terraform: 'terraform', Ansible: 'ansible',
 };
 export const spokenLanguageCodes = ['kk', 'ru', 'en'];
+export const certificate = {
+  title: 'Samsung Innovation Campus: Coding and Programming Course June 2026',
+  recipient: 'Oren Yerkinbek',
+  issuer: 'Samsung Electronics Central Eurasia',
+  issued: '2026-06-18',
+  url: 'https://certificates.samsung-campus.kz/60a25176-e647-4492-b74b-4620499d7485#acc.nhf71Qwk',
+};
 export const courses = { databases: null, web: null, ml: null, networks: 'completed', devops: 'pending', cybersecurity: 'pending' };
 export const assets = [
   { name: 'style.css', type: 'text/css', dir: '' },
@@ -40,6 +47,7 @@ export const assets = [
     'kalpe-school.webp', 'dostyq-school.webp', 'kbtu-campus.webp',
   ].map(name => ({ name, type: 'image/webp', dir: 'images/' })),
   ...Object.values(skillGroups).map(({ icon }) => ({ name: icon + '.svg', type: 'image/svg+xml', dir: 'icons/' })),
+  { name: 'samsung-innovation-campus.svg', type: 'image/svg+xml', dir: 'icons/' },
   ...Object.values(technologyMarks).map(mark => ({ name: 'tech-' + mark + '.svg', type: 'image/svg+xml', dir: 'icons/' })),
   ...['lucide', 'devicon'].map(name => ({ name: name + '-license.txt', type: 'text/plain', dir: 'icons/' })),
 ];

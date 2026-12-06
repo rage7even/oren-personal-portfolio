@@ -9,7 +9,7 @@
     "education": "Education",
     "projects": "Projects",
     "skills": "Skills",
-    "activities": "Achievement",
+    "activities": "Achievements",
     "interests": "Interests",
     "contact": "Contact"
   },
@@ -131,7 +131,14 @@
   "activity": {
     "title": "Agentic Football Cup",
     "result": "Our team placed third at Agentic Football Cup during Halyk OIY Tech 2026.",
-    "note": "I also participate in hackathons and work on independent IT projects."
+    "note": "I also participate in hackathons and work on independent IT projects.",
+    "certificate": {
+      "recipient": "Recipient",
+      "issuer": "Issuer",
+      "issued": "Issued",
+      "summary": "Python fundamentals, data structures, algorithms, and basic data processing and visualization.",
+      "view": "View certificate"
+    }
   },
   "interests": {
     "technical": "Technical interests",

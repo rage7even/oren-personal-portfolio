@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { renderPage } from '../src/render.mjs';
 import { checkOutput } from './output.mjs';
 import { createPreview } from './serve.mjs';
-import { assets, categories, contacts, defaultLanguage, languages, projects, sections, skillGroups, spokenLanguageCodes, technologyMarks } from '../src/config.mjs';
+import { assets, categories, certificate, contacts, defaultLanguage, languages, projects, sections, skillGroups, spokenLanguageCodes, technologyMarks } from '../src/config.mjs';
 
 const localeCodes = Object.keys(languages);
 const copies = Object.fromEntries(await Promise.all(localeCodes.map(async code => [
@@ -87,6 +87,14 @@ try {
     assert.match(html, /<canvas[^>]*aria-hidden="true"/);
     for (const contact of Object.values(contacts)) assert.ok(html.includes('href="' + contact + '"'));
     for (const {demo} of projects) if (demo) assert.ok(html.includes('href="' + demo + '"'));
+    const achievements = html.match(/<section id="activities"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+    assert.ok(achievements);
+    for (const value of [
+      copies[code].activity.result, copies[code].activity.certificate.summary,
+      copies[code].activity.certificate.view, certificate.title, certificate.issuer, certificate.recipient,
+      'datetime="' + certificate.issued + '"', 'href="' + certificate.url + '"',
+      '/assets/agentic-football.webp', '/assets/samsung-innovation-campus.svg',
+    ]) assert.ok(achievements.includes(value), value);
     assert.doesNotMatch(html, /<(iframe|form)\b/);
     const education = html.match(/<section id="education"[^>]*>([\s\S]*?)<\/section>/)?.[1];
     assert.ok(education);

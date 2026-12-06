@@ -74,3 +74,7 @@ FR-16/AC-26–27: Japanese and the compact locale selector (G-01–03, G-07). FR
 ## Technology marks and spoken languages · 2026-12-06
 
 FR-15 / US-12 / AC-25: the four locale pages retain the established skill categories and visible tool names, with decorative local logos in the Skills and project stacks where available. Terraform and Ansible remain under Currently Learning. FR-02 / AC-03: the self-assessed spoken-language cards use localized names and remain separate from the four-locale navigation. NFR-01 / AC-04: both themes were checked at desktop and 320 px. NFR-07 / AC-21: shared tech marks and keyed spoken copy passed the local check. See T-01–T-03 in [VERIFICATION.md](VERIFICATION.md).
+
+## Samsung Innovation Campus certificate · 2026-12-06
+
+FR-02 / AC-03 and NFR-01 / AC-04: localized certificate summary, date display and action across four locales. FR-11 / AC-15: the achievement section retains the Agentic Football Cup photo and team placement alongside the credential. NFR-10 / AC-24: the program logo is local and the full certificate remains accessible by outbound link on the issuer site. See C-01–C-03 in [VERIFICATION.md](VERIFICATION.md).
