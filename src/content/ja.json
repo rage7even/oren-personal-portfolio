@@ -122,11 +122,11 @@
       "rtt": "RTT分析"
     },
     "spoken": "使用言語（自己評価）",
-    "levels": [
-      "カザフ語 — 母語",
-      "ロシア語 — B2",
-      "英語 — B1"
-    ]
+    "spokenLanguages": {
+      "kk": {"name": "カザフ語", "level": "母語"},
+      "ru": {"name": "ロシア語", "level": "B2"},
+      "en": {"name": "英語", "level": "B1"}
+    }
   },
   "activity": {
     "title": "Agentic Football Cup",

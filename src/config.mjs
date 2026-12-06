@@ -23,6 +23,14 @@ export const skillGroups = {
   networking: { icon: 'network', tools: ['Packet Tracer', 'traceroute', 'RIPE Atlas'], extras: ['rtt'] },
   learning: { icon: 'sprout', tools: ['Terraform', 'Ansible'] },
 };
+export const technologyMarks = {
+  Python: 'python', TypeScript: 'typescript', React: 'react', Angular: 'angular',
+  FastAPI: 'fastapi', Git: 'git', PostgreSQL: 'postgresql', pandas: 'pandas',
+  'scikit-learn': 'scikitlearn', Bash: 'bash', Vite: 'vitejs', Vitest: 'vitest',
+  Linux: 'linux', SQLite: 'sqlite', NumPy: 'numpy', 'Jupyter Notebook': 'jupyter',
+  Terraform: 'terraform', Ansible: 'ansible',
+};
+export const spokenLanguageCodes = ['kk', 'ru', 'en'];
 export const courses = { databases: null, web: null, ml: null, networks: 'completed', devops: 'pending', cybersecurity: 'pending' };
 export const assets = [
   { name: 'style.css', type: 'text/css', dir: '' },
@@ -32,5 +40,6 @@ export const assets = [
     'kalpe-school.webp', 'dostyq-school.webp', 'kbtu-campus.webp',
   ].map(name => ({ name, type: 'image/webp', dir: 'images/' })),
   ...Object.values(skillGroups).map(({ icon }) => ({ name: icon + '.svg', type: 'image/svg+xml', dir: 'icons/' })),
-  { name: 'lucide-license.txt', type: 'text/plain', dir: 'icons/' },
+  ...Object.values(technologyMarks).map(mark => ({ name: 'tech-' + mark + '.svg', type: 'image/svg+xml', dir: 'icons/' })),
+  ...['lucide', 'devicon'].map(name => ({ name: name + '-license.txt', type: 'text/plain', dir: 'icons/' })),
 ];

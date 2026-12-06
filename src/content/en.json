@@ -122,11 +122,11 @@
       "rtt": "RTT analysis"
     },
     "spoken": "Spoken languages · self-assessed",
-    "levels": [
-      "Kazakh — native",
-      "Russian — B2",
-      "English — B1"
-    ]
+    "spokenLanguages": {
+      "kk": {"name": "Kazakh", "level": "native"},
+      "ru": {"name": "Russian", "level": "B2"},
+      "en": {"name": "English", "level": "B1"}
+    }
   },
   "activity": {
     "title": "Agentic Football Cup",

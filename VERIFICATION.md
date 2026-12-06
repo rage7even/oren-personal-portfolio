@@ -93,3 +93,15 @@ Tested content and scripts are in the local redesign commit. No push or deployme
 | G-09 | In-app Chromium, desktop Projects | Canvas was visible on a fine pointer, a click on the Smart Campus card set lighting and a nonzero tilt, Projects was marked current and the reading-progress bar updated. Idle and hidden-tab cancellation are implemented; browser frame and lifecycle profiling remain untested. |
 
 Not executed: physical-device and other-browser checks, fluent-language review, participant tests, Lighthouse, exhaustive accessibility, or hosted tests for this redesign. DEV-01 still records Vercel in place of the written InfinityFree requirement. No teacher approval, checkpoint or exception request is evidenced.
+
+## Technology marks and spoken languages · local verification · 2026-12-06
+
+Evidence: AI-STACK-01. The tested files were committed locally after verification.
+
+| ID | Environment and check | Observed result |
+|---|---|---|
+| T-01 | Windows PowerShell, Node.js 24.13.1, `npm.cmd run check` | Passed the static build, syntax check, five routes, locale shape and key reordering, decorative technology markup, learning-group membership, three spoken cards, Japanese locale link, allowlisted assets and private output boundary. |
+| T-02 | Windows in-app Chromium, 320 × 720 and 1440 × 980 viewport overrides | English, Kazakh, Russian and Japanese in both themes (16 views). Measured zero horizontal document overflow and no clipped or overflowing Skills or Spoken Languages label boxes. Document client widths were 305 and 1425 CSS px with the scrollbar. Inspected all three localized spoken names and levels in each locale. |
+| T-03 | Same browser, English desktop and Kazakh narrow | All 18 logos loaded in the visible English desktop grid in each theme. Captured matched `tech-stack-dark.jpg` and `tech-stack-light.jpg`. The narrow Kazakh capture `spoken-languages-narrow.jpg` shows all three cards below the sticky header. |
+
+Physical-device, other-browser, participant, hosted, and native-speaker checks were not executed.

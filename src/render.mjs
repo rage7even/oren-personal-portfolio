@@ -1,8 +1,19 @@
-import { categories, contacts, courses, languages, projects, sections, skillGroups } from './config.mjs';
+import { categories, contacts, courses, languages, projects, sections, skillGroups, spokenLanguageCodes, technologyMarks } from './config.mjs';
 
 const escape = value => String(value).replace(/[&<>"']/g, char =>
   ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
 const tags = items => '<ul class="tags">' + items.map(item => '<li>' + escape(item) + '</li>').join('') + '</ul>';
+
+function technologyList(items, className) {
+  const badges = items.map(item => {
+    const mark = Object.hasOwn(technologyMarks, item) ? technologyMarks[item] : null;
+    return '<li class="tech-badge">' +
+      (mark ? '<span class="tech-mark"><img src="/assets/tech-' + mark +
+        '.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span>' : '') +
+      '<span class="tech-name">' + escape(item) + '</span></li>';
+  });
+  return '<ul class="' + className + '" role="list">' + badges.join('') + '</ul>';
+}
 
 function checkKeys(locale, name, record, keys) {
   if (!record || Array.isArray(record) || Object.keys(record).length !== keys.length ||
@@ -19,6 +30,13 @@ export function renderPage(locale, copy) {
   checkKeys(locale, 'projects', copy.projects, projects.map(project => project.id));
   checkKeys(locale, 'skills', skills.groups, Object.keys(skillGroups));
   checkKeys(locale, 'project categories', work.filters, ['all', ...categories]);
+  checkKeys(locale, 'spoken languages', skills.spokenLanguages, spokenLanguageCodes);
+  const spokenCards = spokenLanguageCodes.map(code => {
+    const { name, level } = skills.spokenLanguages[code];
+    return '<li class="spoken-card" data-spoken="' + code + '"><span class="language-mark" aria-hidden="true">' +
+      code.toUpperCase() + '</span><span class="language-detail"><strong>' + escape(name) +
+      '</strong><span>' + escape(level) + '</span></span></li>';
+  }).join('');
   const label = id => escape(copy.nav[id]);
   const sectionLinks = sections.map(id => '<a href="#' + id + '">' + label(id) + '</a>').join('');
   const localeLinks = Object.entries(languages).map(([code, name]) =>
@@ -35,7 +53,7 @@ export function renderPage(locale, copy) {
         ${role ? '<span class="role">' + escape(work.roles[role]) + '</span>' : ''}</div>
       <h3>${escape(title)}</h3>
       <p>${escape(description)}</p>
-      ${tags(badges)}
+      ${technologyList(badges, 'stack-badges')}
       ${demo ? '<a class="demo-link" href="' + escape(demo) + '" aria-label="' + escape(ui.demo + ': ' + title) + '">' + escape(ui.demo) + ' <span aria-hidden="true">↗</span></a>' : ''}
     </article>`;
   }).join('');
@@ -47,7 +65,7 @@ export function renderPage(locale, copy) {
   const skillCards = Object.entries(skillGroups).map(([id, {icon, tools, extras = []}]) =>
     `<article class="skill-group panel hover-card reveal" data-skills="${id}">
       <h3><span class="skill-icon" style="--icon:url('/assets/${icon}.svg')" aria-hidden="true"></span>${escape(skills.groups[id])}</h3>
-      ${tags([...tools, ...extras.map(tool => skills.extra[tool])])}
+      ${technologyList([...tools, ...extras.map(tool => skills.extra[tool])], 'tech-grid')}
     </article>`).join('');
   const profileLinks = Object.entries(contacts).filter(([key]) => key !== 'email').map(([name, url]) =>
     '<a href="' + escape(url) + '">' + escape(name) + '<span aria-hidden="true">↗</span></a>').join('');
@@ -158,7 +176,7 @@ ${alternates}
     <div class="wrap">
       <div class="section-head reveal"><h2 id="skills-title">${escape(skills.title)}</h2><p>${escape(skills.intro)}</p></div>
       <div class="skill-grid">${skillCards}</div>
-      <div class="spoken panel reveal"><h3>${escape(skills.spoken)}</h3>${tags(skills.levels)}</div>
+      <div class="spoken panel reveal" id="spoken-languages"><h3>${escape(skills.spoken)}</h3><ul class="spoken-grid" role="list">${spokenCards}</ul></div>
     </div>
   </section>
   <section id="activities" class="band" data-section tabindex="-1" aria-labelledby="achievement-title">
@@ -202,6 +220,7 @@ ${alternates}
     <section id="privacy" data-section tabindex="-1" aria-labelledby="privacy-title">
       <h2 id="privacy-title">${escape(ui.privacy)}</h2><p>${escape(copy.privacy)}</p>
       <a href="/assets/lucide-license.txt">${escape(ui.credits)} · Lucide</a>
+      <a href="/assets/devicon-license.txt">${escape(ui.credits)} · Devicon</a>
     </section>
   </div>
 </footer>

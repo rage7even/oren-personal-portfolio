@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { renderPage } from '../src/render.mjs';
 import { checkOutput } from './output.mjs';
 import { createPreview } from './serve.mjs';
-import { assets, categories, contacts, defaultLanguage, languages, projects, sections, skillGroups } from '../src/config.mjs';
+import { assets, categories, contacts, defaultLanguage, languages, projects, sections, skillGroups, spokenLanguageCodes, technologyMarks } from '../src/config.mjs';
 
 const localeCodes = Object.keys(languages);
 const copies = Object.fromEntries(await Promise.all(localeCodes.map(async code => [
@@ -36,6 +36,7 @@ for (const [locale, original] of Object.entries(copies)) {
   for (const key of ['courses', 'status', 'projects', 'nav']) reordered[key] = reverse(reordered[key]);
   reordered.work.filters = reverse(reordered.work.filters);
   reordered.skills.groups = reverse(reordered.skills.groups);
+  reordered.skills.spokenLanguages = reverse(reordered.skills.spokenLanguages);
   assert.equal(renderPage(locale, reordered), renderPage(locale, original));
   delete reordered.courses.networks;
   assert.throws(() => renderPage(locale, reordered), /invalid keys in courses/);
@@ -70,7 +71,16 @@ try {
     for (const anchor of [...sections, 'privacy', 'main']) assert.ok(html.includes('id="' + anchor + '"'), anchor);
     for (const target of localeCodes) assert.ok(html.includes('href="/' + target + '/" data-locale='));
     assert.equal((html.match(/data-skills="/g) ?? []).length, Object.keys(skillGroups).length);
-    for (const group of Object.values(skillGroups)) for (const skill of group.tools) assert.ok(html.includes('<li>' + skill + '</li>'), skill);
+    for (const group of Object.values(skillGroups)) for (const skill of group.tools) {
+      assert.ok(html.includes('<span class="tech-name">' + skill + '</span>'), skill);
+    }
+    const displayedMarks = [...html.matchAll(/<img src="\/assets\/tech-([a-z]+)\.svg" alt=""/g)].map(match => match[1]);
+    for (const mark of Object.values(technologyMarks)) assert.ok(displayedMarks.includes(mark), mark);
+    assert.deepEqual([...html.matchAll(/data-spoken="([a-z]+)"/g)].map(match => match[1]), spokenLanguageCodes);
+    assert.ok(html.includes('data-locale="ja"'));
+    for (const [spokenCode, level] of [['ru', 'B2'], ['en', 'B1']]) {
+      assert.equal(copies[code].skills.spokenLanguages[spokenCode].level, level);
+    }
     for (const category of ['all', ...categories]) assert.ok(html.includes('data-filter="' + category + '"'));
     assert.ok(html.includes('data-copy="erkinbekoren@gmail.com"'));
     assert.ok(html.includes('id="reduce-motion"'));

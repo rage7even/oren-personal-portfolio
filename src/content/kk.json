@@ -122,11 +122,11 @@
       "rtt": "RTT талдауы"
     },
     "spoken": "Сөйлейтін тілдерім · өз бағам",
-    "levels": [
-      "Қазақ тілі — ана тілім",
-      "Орыс тілі — B2",
-      "Ағылшын тілі — B1"
-    ]
+    "spokenLanguages": {
+      "kk": {"name": "Қазақ тілі", "level": "ана тілім"},
+      "ru": {"name": "Орыс тілі", "level": "B2"},
+      "en": {"name": "Ағылшын тілі", "level": "B1"}
+    }
   },
   "activity": {
     "title": "Agentic Football Cup",

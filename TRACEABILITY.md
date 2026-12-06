@@ -70,3 +70,7 @@ FR-16/AC-26–27: Japanese and the compact locale selector (G-01–03, G-07). FR
 - FR-01 / AC-01: added the owner-confirmed Dostyq School stage, Grade 11 and UNT preparation. The existing Kalpe and current KBTU entries remain in chronological order.
 - FR-02, FR-09 / AC-03, AC-10, AC-23: added three supplied building images, localized alt text and a localized illustration label for Kalpe. The asset credits document provenance limits. Local route and output checks include the three image files.
 - NFR-01 / AC-04: inspected the three-card layout at a desktop viewport of 1440 × 1000 and a narrow viewport of 390 × 844 in the in-app browser. The monitored views had no horizontal overflow. The narrow check used an emulated viewport.
+
+## Technology marks and spoken languages · 2026-12-06
+
+FR-15 / US-12 / AC-25: the four locale pages retain the established skill categories and visible tool names, with decorative local logos in the Skills and project stacks where available. Terraform and Ansible remain under Currently Learning. FR-02 / AC-03: the self-assessed spoken-language cards use localized names and remain separate from the four-locale navigation. NFR-01 / AC-04: both themes were checked at desktop and 320 px. NFR-07 / AC-21: shared tech marks and keyed spoken copy passed the local check. See T-01–T-03 in [VERIFICATION.md](VERIFICATION.md).

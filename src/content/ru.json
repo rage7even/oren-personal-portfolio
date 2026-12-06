@@ -122,11 +122,11 @@
       "rtt": "Анализ RTT"
     },
     "spoken": "Языки общения · самооценка",
-    "levels": [
-      "Казахский — родной",
-      "Русский — B2",
-      "Английский — B1"
-    ]
+    "spokenLanguages": {
+      "kk": {"name": "Казахский", "level": "родной"},
+      "ru": {"name": "Русский", "level": "B2"},
+      "en": {"name": "Английский", "level": "B1"}
+    }
   },
   "activity": {
     "title": "Agentic Football Cup",

@@ -161,7 +161,15 @@ summary::-webkit-details-marker{display:none}
 .project p{color:var(--soft)}
 .tags{display:flex;flex-wrap:wrap;gap:.4rem;margin:0;padding:0;list-style:none}
 .tags li{max-width:100%;overflow-wrap:break-word;background:var(--tag-surface);border:1px solid var(--line);color:var(--tag-ink);padding:.15rem .48rem;border-radius:.38rem;font-size:.81rem}
-.project .tags{margin-top:auto;padding-top:.2rem}
+.tech-grid,.stack-badges,.spoken-grid{margin:0;padding:0;list-style:none;display:grid;gap:.45rem}
+.tech-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,7.5rem),1fr))}
+.stack-badges{display:flex;flex-wrap:wrap;margin-top:auto;padding-top:.2rem}
+.tech-badge{display:flex;align-items:center;gap:.42rem;min-width:0;max-width:100%;background:var(--tag-surface);color:var(--tag-ink);border:1px solid var(--line);border-radius:.42rem;padding:.32rem .44rem;font-size:.83rem;line-height:1.3}
+.tech-name,.language-detail{min-width:0;overflow-wrap:anywhere}
+.tech-mark{display:grid;place-items:center;flex:none;width:1.8rem;height:1.8rem;background:#fffaf4;border-radius:.28rem}
+.tech-mark img{display:block;width:1.25rem;height:1.25rem;object-fit:contain}
+.stack-badges .tech-mark{width:1.3rem;height:1.3rem}
+.stack-badges .tech-mark img{width:.95rem;height:.95rem}
 .demo-link{color:var(--violet);min-height:2.25rem;display:inline-flex;align-items:center;gap:.45rem;font-weight:720}
 .filter-empty{padding:1rem 0;color:var(--soft)}
 .skill-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem}
@@ -170,7 +178,13 @@ summary::-webkit-details-marker{display:none}
 .skill-icon{display:inline-block;flex:none;width:1.38rem;height:1.38rem;background:var(--teal);mask:var(--icon) center/contain no-repeat}
 [data-skills="learning"]{border-color:var(--line-strong)}
 [data-skills="learning"] .skill-icon{background:var(--amber)}
-.spoken{display:flex;gap:.7rem 1.25rem;align-items:center;flex-wrap:wrap;margin-top:.75rem}
+.spoken{margin-top:.75rem}
+.spoken h3{margin-bottom:.75rem}
+.spoken-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:.6rem}
+.spoken-card{display:flex;align-items:center;gap:.65rem;min-width:0;padding:.65rem .75rem;background:var(--tag-surface);color:var(--tag-ink);border:1px solid var(--line);border-radius:.48rem}
+.language-mark{display:grid;place-items:center;flex:none;width:2.1rem;height:2.1rem;border:1px solid var(--line);border-radius:.32rem;color:var(--teal);font-size:.74rem;font-weight:750;letter-spacing:.05em}
+.language-detail{display:grid;gap:.1rem}
+.language-detail span{font-size:.83rem}
 .achievement-grid{display:grid;grid-template-columns:minmax(0,1.03fr) minmax(0,.97fr);align-items:center;overflow:hidden;background:linear-gradient(130deg,var(--surface),var(--warm-surface))}
 .award-photo{min-width:0;align-self:stretch;background:var(--raised)}
 .award-photo img{width:100%;height:100%;max-height:28rem;display:block;object-fit:cover}
@@ -208,7 +222,7 @@ summary::-webkit-details-marker{display:none}
 @media (min-width:51.01rem){
   .project[data-project="ripe-atlas"]{grid-column:1 / -1;display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);column-gap:2rem}
   .project[data-project="ripe-atlas"] .project-meta{grid-column:1 / -1}
-  .project[data-project="ripe-atlas"] .tags{grid-column:2}
+  .project[data-project="ripe-atlas"] .stack-badges{grid-column:2}
 }
 @media (max-width:51rem){
   .education-grid .school { grid-template-columns: minmax(0, 1fr); }
